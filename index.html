@@ -132,86 +132,6 @@ body {
 .sidebar-list a { color: #b02a6a; text-decoration: none; font-weight: bold; }
 .sidebar-list a:hover { text-decoration: underline; color: #d6006e; }
 
-/* ====== БЛОК "РАЗЛОМ" ====== */
-.rift-section {
-  background: #12000a;
-  border: 2px solid #ff1493;
-  border-radius: 12px;
-  padding: 18px 16px;
-  text-align: center;
-  box-shadow: 0 0 30px rgba(255, 20, 147, 0.6), inset 0 0 40px #3d0020;
-  position: relative;
-  overflow: hidden;
-  color: #ffd0e8;
-}
-.rift-section::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    repeating-linear-gradient(115deg, transparent 0 18px, rgba(255,20,147,0.12) 18px 19px),
-    radial-gradient(circle at 50% 40%, rgba(255,0,120,0.25), transparent 60%);
-  pointer-events: none;
-}
-.rift-title {
-  position: relative;
-  font-family: 'Comic Sans MS', 'Impact', cursive;
-  font-size: 36px;
-  font-weight: bold;
-  letter-spacing: 6px;
-  text-transform: uppercase;
-  color: #fff;
-  text-shadow: 0 0 12px #ff1493, 0 0 28px #ff0066, 2px 2px 0 #6b003a;
-  margin-bottom: 6px;
-}
-.rift-crack {
-  position: relative;
-  height: 8px;
-  margin: 8px auto 14px;
-  width: 80%;
-  background: linear-gradient(90deg, transparent, #ff1493 15%, #fff 50%, #ff1493 85%, transparent);
-  clip-path: polygon(0 50%, 12% 20%, 25% 80%, 38% 10%, 50% 90%, 62% 15%, 75% 85%, 88% 30%, 100% 50%, 88% 70%, 75% 15%, 62% 85%, 50% 10%, 38% 90%, 25% 20%, 12% 80%, 0 50%);
-  filter: drop-shadow(0 0 10px #ff1493);
-}
-.rift-date {
-  position: relative;
-  font-size: 16px;
-  font-weight: bold;
-  color: #fff;
-  text-shadow: 0 0 10px #ff1493;
-  margin-bottom: 8px;
-}
-.rift-countdown {
-  position: relative;
-  font-size: 13px;
-  color: #ffb6d9;
-  margin-bottom: 12px;
-  letter-spacing: 1px;
-}
-.rift-btn {
-  position: relative;
-  background: linear-gradient(to bottom, #ff1493 0%, #a1005a 100%);
-  border: 2px solid #ffb6d9;
-  border-radius: 24px;
-  color: #fff;
-  font-weight: bold;
-  font-size: 13px;
-  padding: 9px 26px;
-  cursor: pointer;
-  text-shadow: 1px 1px 2px #4a0028;
-  box-shadow: 0 0 18px #ff1493, 0 3px 0 #6b003a;
-  font-family: Tahoma, Verdana, sans-serif;
-  letter-spacing: 1px;
-}
-.rift-btn:hover {
-  background: linear-gradient(to bottom, #ff4daf 0%, #c7006f 100%);
-  transform: translateY(-1px);
-}
-.rift-btn:active { transform: translateY(1px); box-shadow: 0 0 12px #ff1493; }
-
-/* Скрываем плейлист до даты */
-.hidden-until-rift { display: none; }
-
 /* ПЛЕЕР */
 .player-section {
   background: linear-gradient(135deg, #fff0f8, #ffe1f0);
@@ -306,6 +226,17 @@ body {
 .tracklist .track-num { font-weight: bold; color: #c93b81; margin-right: 8px; }
 .tracklist .track-artist { font-size: 10px; color: #9e4c77; }
 
+/* СЕРЫЙ ВИД ДЛЯ ЗАКРЫТЫХ ТРЕКОВ (пока разлом не открыт) */
+.tracklist.closed li {
+  color: #9a9a9a;
+  background: #f1f1f1;
+  border-color: #d8d8d8;
+  cursor: default;
+  pointer-events: none;
+}
+.tracklist.closed li .track-num { color: #b0b0b0; }
+.tracklist.closed li .track-artist { color: #b0b0b0; }
+
 .magazine-row { display: flex; gap: 12px; margin-top: 10px; }
 .magazine-card {
   flex: 1; background: #fff; border: 1px solid #e8a7c9;
@@ -326,6 +257,136 @@ body {
 .footer a { color: #fff; text-decoration: none; margin: 0 8px; font-weight: bold; }
 .footer a:hover { text-decoration: underline; }
 
+/* ====== ПОЛНОЭКРАННЫЙ РАЗЛОМ ====== */
+#riftOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #0a0004;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  overflow: hidden;
+  animation: riftPulse 2.2s ease-in-out infinite;
+}
+#riftOverlay.hidden {
+  display: none;
+}
+
+@keyframes riftPulse {
+  0%, 100% {
+    background: #0a0004;
+    box-shadow: inset 0 0 120px rgba(255, 0, 110, 0.15);
+  }
+  50% {
+    background: #1a0009;
+    box-shadow: inset 0 0 180px rgba(255, 20, 147, 0.55);
+  }
+}
+
+#riftOverlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(115deg, transparent 0 26px, rgba(255,20,147,0.12) 26px 27px),
+    radial-gradient(circle at 50% 45%, rgba(255,0,120,0.28), transparent 60%);
+  pointer-events: none;
+  animation: riftBg 6s linear infinite;
+}
+@keyframes riftBg {
+  0% { background-position: 0 0, 0 0; }
+  100% { background-position: 60px 60px, 0 0; }
+}
+
+.rift-overlay-title {
+  position: relative;
+  z-index: 2;
+  font-family: 'Comic Sans MS', 'Impact', cursive;
+  font-size: 74px;
+  font-weight: 900;
+  letter-spacing: 10px;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 0 14px #ff1493, 0 0 40px #ff0066, 4px 4px 0 #6b003a;
+  animation: riftTitlePulse 1.6s ease-in-out infinite;
+}
+@keyframes riftTitlePulse {
+  0%, 100% { opacity: 0.75; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+.rift-overlay-crack {
+  position: relative;
+  z-index: 2;
+  height: 12px;
+  width: 70%;
+  max-width: 700px;
+  margin: 18px auto 22px;
+  background: linear-gradient(90deg, transparent, #ff1493 15%, #fff 50%, #ff1493 85%, transparent);
+  clip-path: polygon(0 50%, 10% 20%, 20% 80%, 32% 10%, 44% 90%, 56% 15%, 68% 85%, 80% 30%, 100% 50%, 80% 70%, 68% 15%, 56% 85%, 44% 10%, 32% 90%, 20% 20%, 10% 80%, 0 50%);
+  filter: drop-shadow(0 0 12px #ff1493);
+  animation: crackPulse 1.4s ease-in-out infinite;
+}
+@keyframes crackPulse {
+  0%, 100% { filter: drop-shadow(0 0 8px #ff1493); }
+  50% { filter: drop-shadow(0 0 22px #ff1493); }
+}
+
+.rift-overlay-date {
+  position: relative;
+  z-index: 2;
+  font-size: 22px;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 0 0 12px #ff1493, 0 0 30px #ff0066;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.rift-overlay-countdown {
+  position: relative;
+  z-index: 2;
+  font-size: 15px;
+  color: #ffb6d9;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+}
+
+.rift-overlay-note {
+  position: relative;
+  z-index: 2;
+  font-size: 12px;
+  color: #9e6b82;
+  max-width: 520px;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.rift-overlay-btn {
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(to bottom, #ff1493 0%, #a1005a 100%);
+  border: 2px solid #ffb6d9;
+  border-radius: 26px;
+  color: #fff;
+  font-weight: bold;
+  font-size: 14px;
+  padding: 11px 34px;
+  cursor: pointer;
+  text-shadow: 1px 1px 2px #4a0028;
+  box-shadow: 0 0 22px #ff1493, 0 3px 0 #6b003a;
+  font-family: Tahoma, Verdana, sans-serif;
+  letter-spacing: 1px;
+}
+.rift-overlay-btn:hover {
+  background: linear-gradient(to bottom, #ff4daf 0%, #c7006f 100%);
+  transform: translateY(-1px);
+}
+.rift-overlay-btn:active { transform: translateY(1px); box-shadow: 0 0 12px #ff1493; }
+
 @media (max-width: 990px) {
   .site-wrapper { width: 100%; }
   .content-area { flex-wrap: wrap; }
@@ -337,11 +398,25 @@ body {
   .header-title { font-size: 26px; }
   .ym-iframe { height: 160px; }
   .magazine-row { flex-direction: column; }
-  .rift-title { font-size: 24px; letter-spacing: 3px; }
+  .rift-overlay-title { font-size: 38px; letter-spacing: 4px; }
+  .rift-overlay-date { font-size: 16px; }
 }
 </style>
 </head>
 <body>
+
+<!-- ПОЛНОЭКРАННЫЙ РАЗЛОМ -->
+<div id="riftOverlay">
+  <div class="rift-overlay-title">РАЗЛОМ</div>
+  <div class="rift-overlay-crack"></div>
+  <div class="rift-overlay-date">РАЗЛОМ ОТКРОЕТСЯ 30.12.2026</div>
+  <div class="rift-overlay-countdown" id="riftCountdown">До открытия осталось: ...</div>
+  <div class="rift-overlay-note">
+    Пока разлом закрыт — плейлист спрятан. Названия треков скрыты и отмечены серым.<br>
+    Когда дата наступит, разлом исчезнет и откроется весь плейлист Феликса.
+  </div>
+  <button class="rift-overlay-btn" id="riftBtn">Включить трещину</button>
+</div>
 
 <div class="site-wrapper">
 
@@ -404,17 +479,7 @@ body {
 
     <div class="main-column">
 
-      <!-- БЛОК РАЗЛОМА -->
-      <div class="rift-section" id="riftSection">
-        <div class="rift-title">РАЗЛОМ</div>
-        <div class="rift-crack"></div>
-        <div class="rift-date">РАЗЛОМ ОТКРОЕТСЯ 30.12.2026</div>
-        <div class="rift-countdown" id="riftCountdown">До открытия осталось: ...</div>
-        <button class="rift-btn" id="riftBtn">Слушать трещину</button>
-      </div>
-
-      <!-- ПЛЕЕР (скрыт до даты) -->
-      <div class="player-section hidden-until-rift" id="playerBlock">
+      <div class="player-section">
         <h2>Плейлист Феликса</h2>
 
         <iframe
@@ -438,15 +503,14 @@ body {
 
         <div class="now-playing">
           <span class="badge">Сейчас играет</span>
-          <span id="nowPlayingText">Гламур — Дашуля</span>
+          <span id="nowPlayingText">? ? ?</span>
         </div>
       </div>
 
-      <!-- СПИСОК ТРЕКОВ (скрыт до даты) -->
-      <div class="panel hidden-until-rift" id="trackListBlock">
+      <div class="panel">
         <div class="panel-header">Треки плейлиста</div>
         <div class="panel-body">
-          <ul class="tracklist" id="trackList"></ul>
+          <ul class="tracklist closed" id="trackList"></ul>
         </div>
       </div>
 
@@ -537,148 +601,7 @@ function isRiftOpen() {
   return new Date() >= RIFT_OPEN_DATE;
 }
 
-function unlockPlaylist() {
-  document.getElementById('playerBlock').classList.remove('hidden-until-rift');
-  document.getElementById('trackListBlock').classList.remove('hidden-until-rift');
-  const riftSection = document.getElementById('riftSection');
-  if (riftSection) {
-    riftSection.style.display = 'none';
-  }
-}
-
-// Если дата наступила — сразу открываем плейлист
-if (isRiftOpen()) {
-  unlockPlaylist();
-} else {
-  // Иначе обновляем обратный отсчёт
-  updateRiftCountdown();
-  setInterval(updateRiftCountdown, 1000);
-}
-
-function updateRiftCountdown() {
-  const now = new Date();
-  const diff = RIFT_OPEN_DATE - now;
-  if (diff <= 0) {
-    unlockPlaylist();
-    return;
-  }
-  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-  const minutes = Math.floor((diff / (1000 * 60)) % 60);
-  const seconds = Math.floor((diff / 1000) % 60);
-  const el = document.getElementById('riftCountdown');
-  if (el) {
-    el.textContent = `До открытия осталось: ${days} д. ${hours} ч. ${minutes} мин. ${seconds} сек.`;
-  }
-}
-
-// ====== СТРАННАЯ МУЗЫКА "ТРЕЩИНА" (Web Audio API) ======
-let riftAudioCtx = null;
-let riftNodes = [];
-let riftPlaying = false;
-let riftInterval = null;
-
-function playRiftSound() {
-  if (riftPlaying) return;
-  if (!riftAudioCtx) {
-    riftAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  }
-  if (riftAudioCtx.state === 'suspended') {
-    riftAudioCtx.resume();
-  }
-
-  const now = riftAudioCtx.currentTime;
-
-  // 1. Низкий гул (drone)
-  const droneOsc = riftAudioCtx.createOscillator();
-  droneOsc.type = 'sine';
-  droneOsc.frequency.setValueAtTime(45, now);
-  droneOsc.frequency.linearRampToValueAtTime(38, now + 6);
-
-  const droneGain = riftAudioCtx.createGain();
-  droneGain.gain.setValueAtTime(0.18, now);
-  droneGain.gain.linearRampToValueAtTime(0.1, now + 6);
-
-  droneOsc.connect(droneGain);
-  droneGain.connect(riftAudioCtx.destination);
-  droneOsc.start(now);
-  droneOsc.stop(now + 12);
-
-  // 2. Высокий скрип (скрипучий звук)
-  const squeakOsc = riftAudioCtx.createOscillator();
-  squeakOsc.type = 'sawtooth';
-  squeakOsc.frequency.setValueAtTime(1400, now);
-  squeakOsc.frequency.linearRampToValueAtTime(1800, now + 2);
-  squeakOsc.frequency.linearRampToValueAtTime(900, now + 4);
-
-  const squeakGain = riftAudioCtx.createGain();
-  squeakGain.gain.setValueAtTime(0.0, now);
-  squeakGain.gain.linearRampToValueAtTime(0.06, now + 1);
-  squeakGain.gain.linearRampToValueAtTime(0.0, now + 4);
-
-  squeakOsc.connect(squeakGain);
-  squeakGain.connect(riftAudioCtx.destination);
-  squeakOsc.start(now);
-  squeakOsc.stop(now + 4);
-
-  // 3. Шум/помехи (белый шум через фильтр)
-  const noiseBuffer = riftAudioCtx.createBuffer(1, riftAudioCtx.sampleRate * 6, riftAudioCtx.sampleRate);
-  const data = noiseBuffer.getChannelData(0);
-  for (let i = 0; i < data.length; i++) {
-    data[i] = (Math.random() * 2 - 1) * 0.15;
-  }
-  const noiseSrc = riftAudioCtx.createBufferSource();
-  noiseSrc.buffer = noiseBuffer;
-
-  const noiseFilter = riftAudioCtx.createBiquadFilter();
-  noiseFilter.type = 'bandpass';
-  noiseFilter.frequency.setValueAtTime(1200, now);
-  noiseFilter.Q.setValueAtTime(3, now);
-
-  const noiseGain = riftAudioCtx.createGain();
-  noiseGain.gain.setValueAtTime(0.0, now);
-  noiseGain.gain.linearRampToValueAtTime(0.08, now + 1);
-  noiseGain.gain.linearRampToValueAtTime(0.0, now + 6);
-
-  noiseSrc.connect(noiseFilter);
-  noiseFilter.connect(noiseGain);
-  noiseGain.connect(riftAudioCtx.destination);
-  noiseSrc.start(now);
-  noiseSrc.stop(now + 6);
-
-  // 4. Редкие "щелчки" (трещины)
-  riftInterval = setInterval(() => {
-    if (!riftPlaying) return;
-    const clickOsc = riftAudioCtx.createOscillator();
-    clickOsc.type = 'square';
-    clickOsc.frequency.setValueAtTime(220, riftAudioCtx.currentTime);
-    const clickGain = riftAudioCtx.createGain();
-    clickGain.gain.setValueAtTime(0.05, riftAudioCtx.currentTime);
-    clickGain.gain.exponentialRampToValueAtTime(0.001, riftAudioCtx.currentTime + 0.08);
-    clickOsc.connect(clickGain);
-    clickGain.connect(riftAudioCtx.destination);
-    clickOsc.start();
-    clickOsc.stop(riftAudioCtx.currentTime + 0.1);
-  }, 700);
-
-  riftPlaying = true;
-}
-
-// Кнопка запуска странной музыки
-const riftBtn = document.getElementById('riftBtn');
-riftBtn.addEventListener('click', () => {
-  if (!riftPlaying) {
-    playRiftSound();
-    riftBtn.textContent = 'Трещина звучит...';
-  } else {
-    // Остановить
-    riftPlaying = false;
-    if (riftInterval) clearInterval(riftInterval);
-    riftBtn.textContent = 'Слушать трещину';
-  }
-});
-
-// ====== ЛОГИКА ПЛЕЕРА (только если разлом открыт) ======
+// ====== РЕНДЕР СПИСКА ТРЕКОВ ======
 let currentIndex = 0;
 const iframe = document.getElementById('ymIframe');
 const nowPlayingText = document.getElementById('nowPlayingText');
@@ -687,6 +610,26 @@ const btnPrev = document.getElementById('btnPrev');
 const btnNext = document.getElementById('btnNext');
 const volumeSlider = document.getElementById('volumeSlider');
 const volumeValue = document.getElementById('volumeValue');
+const riftOverlay = document.getElementById('riftOverlay');
+const riftCountdown = document.getElementById('riftCountdown');
+const riftBtn = document.getElementById('riftBtn');
+
+function renderTrackList(closed) {
+  trackListEl.innerHTML = '';
+  trackListEl.classList.toggle('closed', closed);
+
+  playlist.forEach((track, idx) => {
+    const li = document.createElement('li');
+    if (closed) {
+      li.innerHTML = `<span><span class="track-num">${idx + 1}.</span> ? ? ? ? ?</span><span class="track-artist">? ? ?</span>`;
+    } else {
+      li.innerHTML = `<span><span class="track-num">${idx + 1}.</span> ${track.title}</span><span class="track-artist">${track.artist}</span>`;
+      if (idx === currentIndex) li.classList.add('active');
+      li.addEventListener('click', () => loadTrack(idx));
+    }
+    trackListEl.appendChild(li);
+  });
+}
 
 function loadTrack(index) {
   if (index < 0) index = 0;
@@ -710,17 +653,6 @@ function updateButtons() {
   btnNext.disabled = currentIndex >= playlist.length - 1;
 }
 
-function renderTrackList() {
-  trackListEl.innerHTML = '';
-  playlist.forEach((track, idx) => {
-    const li = document.createElement('li');
-    li.innerHTML = `<span><span class="track-num">${idx + 1}.</span> ${track.title}</span><span class="track-artist">${track.artist}</span>`;
-    if (idx === currentIndex) li.classList.add('active');
-    li.addEventListener('click', () => loadTrack(idx));
-    trackListEl.appendChild(li);
-  });
-}
-
 btnPrev.addEventListener('click', () => {
   if (currentIndex > 0) loadTrack(currentIndex - 1);
 });
@@ -728,10 +660,9 @@ btnNext.addEventListener('click', () => {
   if (currentIndex < playlist.length - 1) loadTrack(currentIndex + 1);
 });
 
-// Громкость сайта (попытка через Web Audio API)
+// Громкость
 let audioCtx = null;
 let gainNode = null;
-
 function initAudio() {
   if (audioCtx) return;
   try {
@@ -741,7 +672,6 @@ function initAudio() {
     gainNode.connect(audioCtx.destination);
   } catch (e) {}
 }
-
 volumeSlider.addEventListener('input', () => {
   const val = volumeSlider.value;
   volumeValue.textContent = val + '%';
@@ -749,13 +679,41 @@ volumeSlider.addEventListener('input', () => {
   if (gainNode) gainNode.gain.value = val / 100;
   iframe.contentWindow.postMessage({ type: 'volume', value: val / 100 }, '*');
 });
-
 iframe.addEventListener('click', initAudio);
 
-renderTrackList();
-loadTrack(0);
-updateButtons();
-</script>
+// ====== СТРАННАЯ МУЗЫКА РАЗЛОМА (Web Audio API) ======
+let riftAudioCtx = null;
+let riftPlaying = false;
+let riftInterval = null;
 
-</body>
-</html>
+function playRiftSound() {
+  if (riftPlaying) return;
+  if (!riftAudioCtx) {
+    riftAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (riftAudioCtx.state === 'suspended') {
+    riftAudioCtx.resume();
+  }
+  const now = riftAudioCtx.currentTime;
+
+  // низкий гул
+  const droneOsc = riftAudioCtx.createOscillator();
+  droneOsc.type = 'sine';
+  droneOsc.frequency.setValueAtTime(45, now);
+  droneOsc.frequency.linearRampToValueAtTime(38, now + 6);
+  const droneGain = riftAudioCtx.createGain();
+  droneGain.gain.setValueAtTime(0.18, now);
+  droneGain.gain.linearRampToValueAtTime(0.1, now + 6);
+  droneOsc.connect(droneGain);
+  droneGain.connect(riftAudioCtx.destination);
+  droneOsc.start(now);
+  droneOsc.stop(now + 12);
+
+  // скрип
+  const squeakOsc = riftAudioCtx.createOscillator();
+  squeakOsc.type = 'sawtooth';
+  squeakOsc.frequency.setValueAtTime(1400, now);
+  squeakOsc.frequency.linearRampToValueAtTime(1800, now + 2);
+  squeakOsc.frequency.linearRampToValueAtTime(900, now + 4);
+  const squeakGain = riftAudioCtx.createGain();
+  squeakGain.gain.setValueAt
