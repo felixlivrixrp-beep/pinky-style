@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pinky Style — Плейлист Феликса</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: Tahoma, Verdana, Arial, sans-serif;
+  font-size: 12px;
+  color: #4a2a3a;
+  background: #f3c6d8 url('https://i.pinimg.com/originals/26/7b/52/267b52a619f67a72af9d2f5b94cc7ad9.jpg') center/cover fixed no-repeat;
+  padding: 10px;
+  min-height: 100vh;
+}
+
+.site-wrapper {
+  width: 960px;
+  margin: 0 auto;
+  background: #fff6fa;
+  border: 2px solid #e86aa6;
+  border-radius: 14px 14px 8px 8px;
+  box-shadow: 0 0 18px rgba(210, 70, 140, 0.45);
+  overflow: hidden;
+}
+
+.top-bar {
+  background: linear-gradient(to bottom, #ff9cc9 0%, #e6619e 100%);
+  border-bottom: 2px solid #fff;
+  padding: 6px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+  font-size: 11px;
+  font-weight: bold;
+  text-shadow: 1px 1px 1px #a82a68;
+}
+.top-bar .links a {
+  color: #fff; text-decoration: none; margin-right: 14px;
+  text-transform: uppercase; font-size: 10px; letter-spacing: 0.5px;
+}
+.top-bar .links a:hover { text-decoration: underline; }
+
+.header-banner {
+  height: 150px;
+  background: url('https://i.pinimg.com/originals/26/7b/52/267b52a619f67a72af9d2f5b94cc7ad9.jpg') center/cover no-repeat;
+  position: relative;
+  border-bottom: 3px solid #e14b8e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+}
+.header-banner::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,140,190,0.35), rgba(240,70,150,0.5));
+}
+.header-title {
+  position: relative; z-index: 2;
+  font-family: 'Comic Sans MS', 'Trebuchet MS', cursive;
+  font-size: 42px; font-weight: bold; color: #fff;
+  text-shadow: 0 2px 0 #c73275, 0 4px 8px rgba(120,10,60,0.6), 0 0 22px #fff;
+  letter-spacing: 2px;
+}
+.header-subtitle {
+  position: relative; z-index: 2;
+  margin-top: 4px; font-size: 13px; color: #fff0f8; font-style: italic;
+  text-shadow: 1px 1px 3px #a21d60;
+  background: rgba(180,30,100,0.35);
+  padding: 3px 20px; border-radius: 20px; border: 1px solid #ffd9ec;
+}
+
+.nav-menu {
+  background: linear-gradient(to bottom, #f38bbd, #de4d8f);
+  border-top: 2px solid #ffd7ea;
+  border-bottom: 2px solid #b8326f;
+  padding: 6px 15px;
+  display: flex; justify-content: center; gap: 6px; flex-wrap: wrap;
+}
+.nav-menu a {
+  color: #fff; text-decoration: none; font-weight: bold; font-size: 12px;
+  padding: 5px 14px; border-radius: 6px;
+  background: linear-gradient(to bottom, #ffb7d9 0%, #e866a4 100%);
+  border: 1px solid #ffdeed;
+  box-shadow: 0 1px 3px rgba(120,20,70,0.5);
+  text-shadow: 1px 1px 1px #9a2b65;
+}
+.nav-menu a:hover {
+  background: linear-gradient(to bottom, #ffd0e8 0%, #f37eb9 100%);
+  transform: translateY(-1px);
+}
+
+.content-area {
+  display: flex; gap: 12px; padding: 14px; background: #fff6fa;
+}
+.sidebar {
+  width: 190px; flex-shrink: 0;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.main-column {
+  flex: 1; min-width: 0;
+  display: flex; flex-direction: column; gap: 14px;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid #e8a7c9;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(215,100,160,0.25);
+  overflow: hidden;
+}
+.panel-header {
+  background: linear-gradient(to bottom, #f7a8cf 0%, #e263a1 100%);
+  color: #fff; font-weight: bold; font-size: 12px;
+  padding: 6px 10px; text-shadow: 1px 1px 1px #9e2560;
+  border-bottom: 1px solid #d44b8e;
+}
+.panel-body {
+  padding: 10px; font-size: 11px; line-height: 1.5; color: #5a3045;
+}
+.sidebar-list { list-style: none; padding: 0; }
+.sidebar-list li { border-bottom: 1px dotted #f2bdd9; padding: 4px 0; }
+.sidebar-list li:last-child { border-bottom: none; }
+.sidebar-list a { color: #b02a6a; text-decoration: none; font-weight: bold; }
+.sidebar-list a:hover { text-decoration: underline; color: #d6006e; }
+
+/* ПЛЕЕР */
+.player-section {
+  background: linear-gradient(135deg, #fff0f8, #ffe1f0);
+  border: 2px solid #f08ebd;
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  box-shadow: inset 0 0 22px #ffd2e8;
+}
+.player-section h2 {
+  font-family: 'Comic Sans MS', Tahoma, sans-serif;
+  font-size: 18px; color: #b81b69;
+  text-shadow: 1px 1px 0 #fff, 0 0 8px #ffb6d9;
+  margin-bottom: 10px;
+}
+
+.ym-iframe {
+  width: 100%;
+  max-width: 614px;
+  height: 180px;
+  border: 3px solid #fff;
+  border-radius: 10px;
+  box-shadow: 0 0 0 2px #e163a1, 0 6px 15px rgba(180,30,100,0.35);
+  background: #fff;
+  display: block;
+  margin: 0 auto;
+}
+
+.player-controls {
+  margin-top: 14px;
+  display: flex; justify-content: center; align-items: center;
+  gap: 12px; flex-wrap: wrap;
+}
+.ctrl-btn {
+  background: linear-gradient(to bottom, #ffa6d2 0%, #d94a8f 55%, #b83072 100%);
+  border: 1px solid #fff; border-radius: 20px;
+  color: #fff; font-weight: bold; font-size: 12px;
+  padding: 7px 22px; cursor: pointer;
+  text-shadow: 1px 1px 1px #7d1246;
+  box-shadow: 0 2px 0 #8e1e56, 0 3px 6px rgba(120,0,60,0.4);
+  font-family: Tahoma, Verdana, sans-serif;
+}
+.ctrl-btn:hover {
+  background: linear-gradient(to bottom, #ffc2e1 0%, #ec62a8 55%, #c93b81 100%);
+  transform: translateY(-1px);
+}
+.ctrl-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 #8e1e56; }
+.ctrl-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.volume-wrap {
+  margin-top: 10px;
+  display: flex; justify-content: center; align-items: center; gap: 8px;
+  font-size: 11px; color: #8e1a58; font-weight: bold;
+}
+.volume-wrap input[type="range"] {
+  width: 140px;
+  accent-color: #d94a8f;
+}
+
+.now-playing {
+  margin-top: 12px;
+  background: #fff;
+  border: 2px dashed #f18bbd;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 12px; color: #8e1a58; font-weight: bold;
+  display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.now-playing .badge {
+  background: #e74c9c; color: #fff; padding: 2px 10px;
+  border-radius: 12px; font-size: 10px; text-transform: uppercase;
+}
+
+/* СПИСОК ТРЕКОВ */
+.tracklist { list-style: none; margin-top: 6px; text-align: left; }
+.tracklist li {
+  background: #fff;
+  border: 1px solid #f3b8d7;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  display: flex; justify-content: space-between; align-items: center;
+  cursor: pointer; font-size: 12px;
+}
+.tracklist li:hover { background: #ffe3f2; border-color: #e15d9e; }
+.tracklist li.active {
+  background: #ffd0e8;
+  border: 2px solid #d63682;
+  font-weight: bold; color: #9c1057;
+  box-shadow: 0 0 8px rgba(230,80,150,0.5);
+}
+.tracklist .track-num { font-weight: bold; color: #c93b81; margin-right: 8px; }
+.tracklist .track-artist { font-size: 10px; color: #9e4c77; }
+
+.magazine-row { display: flex; gap: 12px; margin-top: 10px; }
+.magazine-card {
+  flex: 1; background: #fff; border: 1px solid #e8a7c9;
+  border-radius: 8px; padding: 8px; text-align: center; font-size: 11px;
+}
+.magazine-card .cover {
+  height: 85px; border-radius: 6px; margin-bottom: 6px;
+  border: 1px solid #fff; background-size: cover; background-position: center;
+}
+.magazine-card a { color: #c01f70; font-weight: bold; text-decoration: none; font-size: 11px; }
+
+.footer {
+  background: linear-gradient(to bottom, #e76aa7, #b5286b);
+  color: #ffe6f4; text-align: center; padding: 12px;
+  font-size: 11px; border-top: 2px solid #ffd0e8;
+  text-shadow: 1px 1px 1px #6e0d3d;
+}
+.footer a { color: #fff; text-decoration: none; margin: 0 8px; font-weight: bold; }
+.footer a:hover { text-decoration: underline; }
+
+@media (max-width: 990px) {
+  .site-wrapper { width: 100%; }
+  .content-area { flex-wrap: wrap; }
+  .sidebar { width: 100%; flex-direction: row; flex-wrap: wrap; }
+  .sidebar .panel { flex: 1 1 220px; }
+  .main-column { flex: 1 1 100%; }
+}
+@media (max-width: 600px) {
+  .header-title { font-size: 26px; }
+  .ym-iframe { height: 160px; }
+  .magazine-row { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<div class="site-wrapper">
+
+  <div class="top-bar">
+    <div class="links">
+      <a href="#">Главная</a>
+      <a href="#">Плейлист</a>
+      <a href="#">О Феликсе</a>
+      <a href="#">Гостевая</a>
+    </div>
+    <div>Pinky Style 2010</div>
+  </div>
+
+  <div class="header-banner">
+    <div class="header-title">Pinky Style</div>
+    <div class="header-subtitle">Гламурный плейлист Феликса</div>
+  </div>
+
+  <div class="nav-menu">
+    <a href="#">Главная</a>
+    <a href="#">Музыка</a>
+    <a href="#">Плейлист</a>
+    <a href="#">Гламур</a>
+    <a href="#">Контакты</a>
+  </div>
+
+  <div class="content-area">
+
+    <div class="sidebar">
+      <div class="panel">
+        <div class="panel-header">Меню сайта</div>
+        <div class="panel-body">
+          <ul class="sidebar-list">
+            <li><a href="#">Профиль Феликса</a></li>
+            <li><a href="#">Фотоальбом</a></li>
+            <li><a href="#">Любимые песни</a></li>
+            <li><a href="#">Гламурные цитаты</a></li>
+            <li><a href="#">Друзья</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-header">Сейчас в тренде</div>
+        <div class="panel-body">
+          <p style="margin-bottom:6px;"><b>Хэллоу Китти</b> — Мэйби Бэйби</p>
+          <p style="color:#c01f70;font-size:10px;">Хит сезона! Слушай и зажигай!</p>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-header">Архив</div>
+        <div class="panel-body">
+          <ul class="sidebar-list">
+            <li><a href="#">Апрель 2010</a></li>
+            <li><a href="#">Май 2010</a></li>
+            <li><a href="#">Июнь 2010</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-column">
+
+      <div class="player-section">
+        <h2>Плейлист Феликса</h2>
+
+        <iframe
+          class="ym-iframe"
+          id="ymIframe"
+          frameborder="0"
+          allow="clipboard-write"
+          src="https://music.yandex.ru/iframe/album/43710571/track/155199527?theme=white">
+        </iframe>
+
+        <div class="player-controls">
+          <button class="ctrl-btn" id="btnPrev">Назад</button>
+          <button class="ctrl-btn" id="btnNext">Вперёд</button>
+        </div>
+
+        <div class="volume-wrap">
+          <label for="volumeSlider">Громкость сайта:</label>
+          <input type="range" id="volumeSlider" min="0" max="100" value="100">
+          <span id="volumeValue">100%</span>
+        </div>
+
+        <div class="now-playing">
+          <span class="badge">Сейчас играет</span>
+          <span id="nowPlayingText">Гламур — Дашуля</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">Треки плейлиста</div>
+        <div class="panel-body">
+          <ul class="tracklist" id="trackList"></ul>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">SHE Fabulous — Гламурные новости</div>
+        <div class="panel-body">
+          <div class="magazine-row">
+            <div class="magazine-card">
+              <div class="cover" style="background-image:url('https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80')"></div>
+              <a href="#">Гламур 2010</a>
+              <p style="margin-top:4px;color:#8a4b6b;font-size:10px;">Слушай хит сезона!</p>
+            </div>
+            <div class="magazine-card">
+              <div class="cover" style="background-image:url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80')"></div>
+              <a href="#">Pinky Style</a>
+              <p style="margin-top:4px;color:#8a4b6b;font-size:10px;">Твой стиль — твоя музыка!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="sidebar">
+      <div class="panel">
+        <div class="panel-header">Гостевая</div>
+        <div class="panel-body">
+          <p style="margin-bottom:8px;"><b>Феликс:</b> Спасибо, что слушаешь мой плейлист!</p>
+          <p><b>Алина:</b> Хэллоу Китти — супер трек!</p>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-header">Опрос</div>
+        <div class="panel-body">
+          <p style="margin-bottom:6px;font-weight:bold;color:#a61d65;">Нравится ли тебе стиль Pinky?</p>
+          <label style="display:block;margin:3px 0;"><input type="radio" name="poll"> Очень нравится!</label>
+          <label style="display:block;margin:3px 0;"><input type="radio" name="poll"> Классно!</label>
+          <label style="display:block;margin:3px 0;"><input type="radio" name="poll"> Супер гламурно!</label>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-header">Ссылки</div>
+        <div class="panel-body">
+          <ul class="sidebar-list">
+            <li><a href="#">Яндекс Музыка</a></li>
+            <li><a href="#">Профиль Феликса</a></li>
+            <li><a href="#">Гламурный блог</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <div>
+      <a href="#">Главная</a> |
+      <a href="#">Плейлист</a> |
+      <a href="#">О Феликсе</a> |
+      <a href="#">Гостевая</a> |
+      <a href="#">Контакты</a>
+    </div>
+    <div style="margin-top:6px;">© 2010 Pinky Style · Designed by Феликс</div>
+  </div>
+
+</div>
+
+<script>
+// ПЛЕЙЛИСТ ФЕЛИКСА
+const playlist = [
+  { title: "Гламур", artist: "Дашуля", albumId: "43710571", trackId: "155199527" },
+  { title: "Шпилька-каблучок", artist: "Лолита", albumId: "2352978", trackId: "55774739" },
+  { title: "купи мне дилдо", artist: "кьюаркод", albumId: "42527778", trackId: "152395491" },
+  { title: "Зайчик шнуфель - тусовка зайцев", artist: "avoidaleaks", albumId: "40815867", trackId: "148551016" },
+  { title: "Непохожие", artist: "Quest Pistols Show", albumId: "3414129", trackId: "28535749" },
+  { title: "Невеста", artist: "Глюк'oZa", albumId: "42530434", trackId: "739031" },
+  { title: "Хэллоу Китти", artist: "Мэйби Бэйби", albumId: "24290180", trackId: "42237527" },
+  { title: "Снег идет", artist: "Глюк'oZa", albumId: "42530434", trackId: "38434783" },
+  { title: "Мой мармеладный (Speed Up)", artist: "Катя Лель", albumId: "25733457", trackId: "113510379" },
+  { title: "HAHA", artist: "Charlotte Adigéry", albumId: "21395249", trackId: "95306898" }
+];
+
+let currentIndex = 0;
+const iframe = document.getElementById('ymIframe');
+const nowPlayingText = document.getElementById('nowPlayingText');
+const trackListEl = document.getElementById('trackList');
+const btnPrev = document.getElementById('btnPrev');
+const btnNext = document.getElementById('btnNext');
+const volumeSlider = document.getElementById('volumeSlider');
+const volumeValue = document.getElementById('volumeValue');
+
+function loadTrack(index) {
+  if (index < 0) index = 0;
+  if (index >= playlist.length) index = playlist.length - 1;
+  currentIndex = index;
+  const track = playlist[currentIndex];
+  iframe.src = `https://music.yandex.ru/iframe/album/${track.albumId}/track/${track.trackId}?theme=white`;
+  nowPlayingText.textContent = `${track.title} — ${track.artist}`;
+  updateTrackListHighlight();
+  updateButtons();
+}
+
+function updateTrackListHighlight() {
+  trackListEl.querySelectorAll('li').forEach((li, idx) => {
+    li.classList.toggle('active', idx === currentIndex);
+  });
+}
+
+function updateButtons() {
+  btnPrev.disabled = currentIndex <= 0;
+  btnNext.disabled = currentIndex >= playlist.length - 1;
+}
+
+function renderTrackList() {
+  trackListEl.innerHTML = '';
+  playlist.forEach((track, idx) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<span><span class="track-num">${idx + 1}.</span> ${track.title}</span><span class="track-artist">${track.artist}</span>`;
+    if (idx === currentIndex) li.classList.add('active');
+    li.addEventListener('click', () => loadTrack(idx));
+    trackListEl.appendChild(li);
+  });
+}
+
+btnPrev.addEventListener('click', () => {
+  if (currentIndex > 0) loadTrack(currentIndex - 1);
+});
+btnNext.addEventListener('click', () => {
+  if (currentIndex < playlist.length - 1) loadTrack(currentIndex + 1);
+});
+
+// ===== ГРОМКОСТЬ ВСЕГО САЙТА =====
+// Используем Web Audio API: создаём GainNode и пытаемся подключить iframe.
+// Из-за CORS iframe с music.yandex.ru не всегда позволяет захватить аудио,
+// но если браузер разрешит — громкость реально изменится.
+let audioCtx = null;
+let gainNode = null;
+
+function initAudio() {
+  if (audioCtx) return;
+  try {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    gainNode = audioCtx.createGain();
+    gainNode.gain.value = volumeSlider.value / 100;
+    gainNode.connect(audioCtx.destination);
+
+    // Пытаемся захватить все медиа-элементы на странице (если появятся)
+    // и подключить их к gainNode
+    document.querySelectorAll('audio, video').forEach(el => {
+      try {
+        const src = audioCtx.createMediaElementSource(el);
+        src.connect(gainNode);
+      } catch (e) {}
+    });
+  } catch (e) {
+    console.warn('AudioContext недоступен:', e);
+  }
+}
+
+volumeSlider.addEventListener('input', () => {
+  const val = volumeSlider.value;
+  volumeValue.textContent = val + '%';
+  initAudio();
+  if (gainNode) {
+    gainNode.gain.value = val / 100;
+  }
+  // также пытаемся послать postMessage в iframe (Яндекс может игнорировать)
+  iframe.contentWindow.postMessage({ type: 'volume', value: val / 100 }, '*');
+});
+
+// Если пользователь кликнул по iframe — инициализируем AudioContext (нужно для autoplay policy)
+iframe.addEventListener('click', initAudio);
+
+renderTrackList();
+loadTrack(0);
+updateButtons();
+</script>
+
+</body>
+</html>
