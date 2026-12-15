@@ -8,46 +8,50 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
-  font-family: Tahoma, Verdana, Arial, sans-serif;
+  font-family: 'Trebuchet MS', Tahoma, Verdana, sans-serif;
   font-size: 12px;
   color: #4a2a3a;
   background: #f3c6d8 url('https://i.pinimg.com/originals/26/7b/52/267b52a619f67a72af9d2f5b94cc7ad9.jpg') center/cover fixed no-repeat;
-  padding: 10px;
+  padding: 12px;
   min-height: 100vh;
 }
 
 .site-wrapper {
   width: 960px;
   margin: 0 auto;
-  background: #fff6fa;
+  background: rgba(255, 246, 250, 0.92);
   border: 2px solid #e86aa6;
-  border-radius: 14px 14px 8px 8px;
-  box-shadow: 0 0 18px rgba(210, 70, 140, 0.45);
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(200, 50, 120, 0.35), 0 0 0 4px rgba(255,255,255,0.4);
   overflow: hidden;
   position: relative;
   z-index: 1;
+  backdrop-filter: blur(2px);
 }
 
+/* ВЕРХНЯЯ ПАНЕЛЬ */
 .top-bar {
-  background: linear-gradient(to bottom, #ff9cc9 0%, #e6619e 100%);
-  border-bottom: 2px solid #fff;
-  padding: 6px 14px;
+  background: linear-gradient(135deg, #ff9cc9 0%, #e6619e 60%, #c93b81 100%);
+  border-bottom: 1px solid rgba(255,255,255,0.6);
+  padding: 8px 16px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   color: #fff;
   font-size: 11px;
   font-weight: bold;
-  text-shadow: 1px 1px 1px #a82a68;
+  text-shadow: 1px 1px 2px rgba(120, 20, 70, 0.5);
 }
 .top-bar .links a {
-  color: #fff; text-decoration: none; margin-right: 14px;
-  text-transform: uppercase; font-size: 10px; letter-spacing: 0.5px;
+  color: #fff; text-decoration: none; margin-right: 16px;
+  text-transform: uppercase; font-size: 10px; letter-spacing: 0.7px;
+  opacity: 0.9;
 }
-.top-bar .links a:hover { text-decoration: underline; }
+.top-bar .links a:hover { opacity: 1; text-decoration: underline; }
 
+/* ШАПКА */
 .header-banner {
-  height: 150px;
+  height: 160px;
   background: url('https://i.pinimg.com/originals/26/7b/52/267b52a619f67a72af9d2f5b94cc7ad9.jpg') center/cover no-repeat;
   position: relative;
   border-bottom: 3px solid #e14b8e;
@@ -60,90 +64,97 @@ body {
 .header-banner::before {
   content: "";
   position: absolute; inset: 0;
-  background: linear-gradient(135deg, rgba(255,140,190,0.35), rgba(240,70,150,0.5));
+  background: linear-gradient(135deg, rgba(255,140,190,0.35), rgba(240,70,150,0.55));
 }
 .header-title {
   position: relative; z-index: 2;
   font-family: 'Comic Sans MS', 'Trebuchet MS', cursive;
-  font-size: 42px; font-weight: bold; color: #fff;
-  text-shadow: 0 2px 0 #c73275, 0 4px 8px rgba(120,10,60,0.6), 0 0 22px #fff;
-  letter-spacing: 2px;
+  font-size: 44px; font-weight: bold; color: #fff;
+  text-shadow: 0 2px 0 #c73275, 0 6px 14px rgba(120,10,60,0.65), 0 0 28px rgba(255,255,255,0.9);
+  letter-spacing: 3px;
 }
 .header-subtitle {
   position: relative; z-index: 2;
-  margin-top: 4px; font-size: 13px; color: #fff0f8; font-style: italic;
-  text-shadow: 1px 1px 3px #a21d60;
+  margin-top: 6px; font-size: 13px; color: #fff0f8; font-style: italic;
+  text-shadow: 1px 1px 4px #a21d60;
   background: rgba(180,30,100,0.35);
-  padding: 3px 20px; border-radius: 20px; border: 1px solid #ffd9ec;
+  padding: 4px 22px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.6);
+  backdrop-filter: blur(2px);
 }
 
+/* НАВИГАЦИЯ */
 .nav-menu {
-  background: linear-gradient(to bottom, #f38bbd, #de4d8f);
-  border-top: 2px solid #ffd7ea;
+  background: linear-gradient(180deg, #f38bbd, #de4d8f);
+  border-top: 1px solid rgba(255,255,255,0.5);
   border-bottom: 2px solid #b8326f;
-  padding: 6px 15px;
-  display: flex; justify-content: center; gap: 6px; flex-wrap: wrap;
+  padding: 7px 15px;
+  display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;
 }
 .nav-menu a {
   color: #fff; text-decoration: none; font-weight: bold; font-size: 12px;
-  padding: 5px 14px; border-radius: 6px;
-  background: linear-gradient(to bottom, #ffb7d9 0%, #e866a4 100%);
-  border: 1px solid #ffdeed;
-  box-shadow: 0 1px 3px rgba(120,20,70,0.5);
-  text-shadow: 1px 1px 1px #9a2b65;
+  padding: 6px 16px; border-radius: 20px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.35), rgba(255,255,255,0.05));
+  border: 1px solid rgba(255,255,255,0.6);
+  box-shadow: 0 2px 4px rgba(120,20,70,0.35), inset 0 1px 0 rgba(255,255,255,0.5);
+  text-shadow: 1px 1px 2px #9a2b65;
+  transition: all 0.15s;
 }
 .nav-menu a:hover {
-  background: linear-gradient(to bottom, #ffd0e8 0%, #f37eb9 100%);
+  background: linear-gradient(180deg, rgba(255,255,255,0.5), rgba(255,255,255,0.15));
   transform: translateY(-1px);
 }
 
+/* КОНТЕНТ */
 .content-area {
-  display: flex; gap: 12px; padding: 14px; background: #fff6fa;
+  display: flex; gap: 14px; padding: 16px; background: transparent;
 }
 .sidebar {
   width: 190px; flex-shrink: 0;
-  display: flex; flex-direction: column; gap: 12px;
+  display: flex; flex-direction: column; gap: 14px;
 }
 .main-column {
   flex: 1; min-width: 0;
-  display: flex; flex-direction: column; gap: 14px;
+  display: flex; flex-direction: column; gap: 16px;
 }
 
 .panel {
-  background: #fff;
+  background: rgba(255,255,255,0.95);
   border: 1px solid #e8a7c9;
-  border-radius: 10px;
-  box-shadow: 0 2px 6px rgba(215,100,160,0.25);
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(215,100,160,0.22), inset 0 1px 0 #fff;
   overflow: hidden;
 }
 .panel-header {
-  background: linear-gradient(to bottom, #f7a8cf 0%, #e263a1 100%);
+  background: linear-gradient(180deg, #f7a8cf 0%, #e263a1 100%);
   color: #fff; font-weight: bold; font-size: 12px;
-  padding: 6px 10px; text-shadow: 1px 1px 1px #9e2560;
+  padding: 7px 12px; text-shadow: 1px 1px 2px #9e2560;
   border-bottom: 1px solid #d44b8e;
+  letter-spacing: 0.5px;
 }
 .panel-body {
-  padding: 10px; font-size: 11px; line-height: 1.5; color: #5a3045;
+  padding: 12px; font-size: 11px; line-height: 1.55; color: #5a3045;
 }
 .sidebar-list { list-style: none; padding: 0; }
-.sidebar-list li { border-bottom: 1px dotted #f2bdd9; padding: 4px 0; }
+.sidebar-list li { border-bottom: 1px dotted #f2bdd9; padding: 5px 0; }
 .sidebar-list li:last-child { border-bottom: none; }
 .sidebar-list a { color: #b02a6a; text-decoration: none; font-weight: bold; }
 .sidebar-list a:hover { text-decoration: underline; color: #d6006e; }
 
+/* ПЛЕЕР */
 .player-section {
-  background: linear-gradient(135deg, #fff0f8, #ffe1f0);
+  background: linear-gradient(135deg, rgba(255,240,248,0.95), rgba(255,225,240,0.95));
   border: 2px solid #f08ebd;
-  border-radius: 12px;
-  padding: 16px;
+  border-radius: 14px;
+  padding: 18px;
   text-align: center;
-  box-shadow: inset 0 0 22px #ffd2e8;
+  box-shadow: inset 0 0 30px rgba(255,210,232,0.8), 0 6px 20px rgba(200,60,130,0.2);
 }
 .player-section h2 {
   font-family: 'Comic Sans MS', Tahoma, sans-serif;
-  font-size: 18px; color: #b81b69;
-  text-shadow: 1px 1px 0 #fff, 0 0 8px #ffb6d9;
-  margin-bottom: 10px;
+  font-size: 19px; color: #b81b69;
+  text-shadow: 1px 1px 0 #fff, 0 0 10px #ffb6d9;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
 }
 
 .ym-iframe {
@@ -151,36 +162,37 @@ body {
   max-width: 614px;
   height: 180px;
   border: 3px solid #fff;
-  border-radius: 10px;
-  box-shadow: 0 0 0 2px #e163a1, 0 6px 15px rgba(180,30,100,0.35);
+  border-radius: 12px;
+  box-shadow: 0 0 0 2px #e163a1, 0 8px 20px rgba(180,30,100,0.3);
   background: #fff;
   display: block;
   margin: 0 auto;
 }
 
 .player-controls {
-  margin-top: 14px;
+  margin-top: 16px;
   display: flex; justify-content: center; align-items: center;
   gap: 12px; flex-wrap: wrap;
 }
 .ctrl-btn {
-  background: linear-gradient(to bottom, #ffa6d2 0%, #d94a8f 55%, #b83072 100%);
-  border: 1px solid #fff; border-radius: 20px;
+  background: linear-gradient(180deg, #ffa6d2 0%, #d94a8f 55%, #b83072 100%);
+  border: 1px solid rgba(255,255,255,0.8); border-radius: 22px;
   color: #fff; font-weight: bold; font-size: 12px;
-  padding: 7px 22px; cursor: pointer;
-  text-shadow: 1px 1px 1px #7d1246;
-  box-shadow: 0 2px 0 #8e1e56, 0 3px 6px rgba(120,0,60,0.4);
-  font-family: Tahoma, Verdana, sans-serif;
+  padding: 8px 24px; cursor: pointer;
+  text-shadow: 1px 1px 2px #7d1246;
+  box-shadow: 0 2px 0 #8e1e56, 0 4px 8px rgba(120,0,60,0.35), inset 0 1px 0 rgba(255,255,255,0.6);
+  font-family: 'Trebuchet MS', Tahoma, sans-serif;
+  transition: all 0.1s;
 }
 .ctrl-btn:hover {
-  background: linear-gradient(to bottom, #ffc2e1 0%, #ec62a8 55%, #c93b81 100%);
+  background: linear-gradient(180deg, #ffc2e1 0%, #ec62a8 55%, #c93b81 100%);
   transform: translateY(-1px);
 }
 .ctrl-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 #8e1e56; }
-.ctrl-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.ctrl-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
 .volume-wrap {
-  margin-top: 10px;
+  margin-top: 12px;
   display: flex; justify-content: center; align-items: center; gap: 8px;
   font-size: 11px; color: #8e1a58; font-weight: bold;
 }
@@ -190,35 +202,40 @@ body {
 }
 
 .now-playing {
-  margin-top: 12px;
+  margin-top: 14px;
   background: #fff;
   border: 2px dashed #f18bbd;
-  border-radius: 8px;
-  padding: 8px 12px;
+  border-radius: 10px;
+  padding: 9px 14px;
   font-size: 12px; color: #8e1a58; font-weight: bold;
   display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap;
 }
 .now-playing .badge {
-  background: #e74c9c; color: #fff; padding: 2px 10px;
-  border-radius: 12px; font-size: 10px; text-transform: uppercase;
+  background: linear-gradient(180deg, #e74c9c, #b83072);
+  color: #fff; padding: 3px 12px;
+  border-radius: 14px; font-size: 10px; text-transform: uppercase;
+  box-shadow: 0 2px 4px rgba(120,0,60,0.3);
 }
 
+/* СПИСОК ТРЕКОВ */
 .tracklist { list-style: none; margin-top: 6px; text-align: left; }
 .tracklist li {
   background: #fff;
   border: 1px solid #f3b8d7;
-  border-radius: 8px;
-  padding: 8px 12px;
-  margin-bottom: 6px;
+  border-radius: 9px;
+  padding: 9px 14px;
+  margin-bottom: 7px;
   display: flex; justify-content: space-between; align-items: center;
   cursor: pointer; font-size: 12px;
+  box-shadow: 0 2px 5px rgba(220,120,170,0.15);
+  transition: all 0.15s;
 }
-.tracklist li:hover { background: #ffe3f2; border-color: #e15d9e; }
+.tracklist li:hover { background: #ffe3f2; border-color: #e15d9e; transform: translateX(2px); }
 .tracklist li.active {
   background: #ffd0e8;
   border: 2px solid #d63682;
   font-weight: bold; color: #9c1057;
-  box-shadow: 0 0 8px rgba(230,80,150,0.5);
+  box-shadow: 0 0 12px rgba(230,80,150,0.45);
 }
 .tracklist .track-num { font-weight: bold; color: #c93b81; margin-right: 8px; }
 .tracklist .track-artist { font-size: 10px; color: #9e4c77; }
@@ -230,6 +247,7 @@ body {
   border-color: #d8d8d8;
   cursor: default;
   pointer-events: none;
+  box-shadow: none;
 }
 .tracklist.closed li .track-num { color: #b0b0b0; }
 .tracklist.closed li .track-artist { color: #b0b0b0; }
@@ -237,37 +255,37 @@ body {
 .magazine-row { display: flex; gap: 12px; margin-top: 10px; }
 .magazine-card {
   flex: 1; background: #fff; border: 1px solid #e8a7c9;
-  border-radius: 8px; padding: 8px; text-align: center; font-size: 11px;
+  border-radius: 9px; padding: 8px; text-align: center; font-size: 11px;
 }
 .magazine-card .cover {
-  height: 85px; border-radius: 6px; margin-bottom: 6px;
+  height: 85px; border-radius: 7px; margin-bottom: 6px;
   border: 1px solid #fff; background-size: cover; background-position: center;
+  box-shadow: 0 3px 8px rgba(200,100,150,0.25);
 }
 .magazine-card a { color: #c01f70; font-weight: bold; text-decoration: none; font-size: 11px; }
 
 .footer {
-  background: linear-gradient(to bottom, #e76aa7, #b5286b);
-  color: #ffe6f4; text-align: center; padding: 12px;
-  font-size: 11px; border-top: 2px solid #ffd0e8;
-  text-shadow: 1px 1px 1px #6e0d3d;
+  background: linear-gradient(180deg, #e76aa7, #b5286b);
+  color: #ffe6f4; text-align: center; padding: 14px;
+  font-size: 11px; border-top: 2px solid rgba(255,255,255,0.4);
+  text-shadow: 1px 1px 2px #6e0d3d;
 }
 .footer a { color: #fff; text-decoration: none; margin: 0 8px; font-weight: bold; }
 .footer a:hover { text-decoration: underline; }
 
-/* ====== ОВЕРЛЕЙ РАЗЛОМА С ТРЕЩИНАМИ ПОВЕРХ САЙТА ====== */
+/* ====== ОВЕРЛЕЙ РАЗЛОМА ====== */
 #riftOverlay {
   position: fixed;
   inset: 0;
   z-index: 9999;
   pointer-events: none;
   overflow: hidden;
-  background: rgba(20, 0, 12, 0.35);
-  transition: opacity 1.2s ease, transform 1.2s ease;
+  background: rgba(25, 0, 14, 0.35);
+  transition: opacity 1.3s ease, transform 1.3s ease;
 }
 #riftOverlay.hidden {
   opacity: 0;
-  transform: scale(1.15);
-  pointer-events: none;
+  transform: scale(1.12);
 }
 
 #riftOverlay svg {
@@ -277,31 +295,30 @@ body {
   height: 100%;
 }
 
-/* трещины: пульсация */
+/* трещины */
 .crack {
-  stroke: #ff1493;
+  stroke: #ff3da0;
   stroke-linecap: round;
   fill: none;
-  filter: drop-shadow(0 0 6px #ff1493) drop-shadow(0 0 14px #ff0066);
-  animation: crackPulse 1.8s ease-in-out infinite;
+  filter: drop-shadow(0 0 4px #ff1493) drop-shadow(0 0 12px #ff0066);
+  animation: crackPulse 2.2s ease-in-out infinite;
 }
 @keyframes crackPulse {
-  0%, 100% { opacity: 0.75; }
+  0%, 100% { opacity: 0.7; }
   50% { opacity: 1; }
 }
 
-/* центральная вспышка */
 .rift-core {
-  fill: #ff1493;
-  opacity: 0.9;
-  animation: corePulse 1.4s ease-in-out infinite;
+  fill: #ff69b4;
+  opacity: 0.85;
+  animation: corePulse 1.8s ease-in-out infinite;
 }
 @keyframes corePulse {
-  0%, 100% { opacity: 0.55; r: 10; }
-  50% { opacity: 1; r: 18; }
+  0%, 100% { opacity: 0.5; r: 8; }
+  50% { opacity: 0.95; r: 14; }
 }
 
-/* текст даты по центру поверх трещин */
+/* текст */
 .rift-date-box {
   position: absolute;
   left: 50%;
@@ -309,62 +326,64 @@ body {
   transform: translate(-50%, -50%);
   text-align: center;
   z-index: 3;
+  width: 90%;
 }
 .rift-date-title {
   font-family: 'Comic Sans MS', 'Impact', cursive;
-  font-size: 46px;
+  font-size: 44px;
   font-weight: 900;
   letter-spacing: 8px;
   text-transform: uppercase;
   color: #fff;
-  text-shadow: 0 0 14px #ff1493, 0 0 40px #ff0066, 3px 3px 0 #6b003a;
-  animation: titlePulse 1.6s ease-in-out infinite;
+  text-shadow: 0 0 10px #ff69b4, 0 0 30px #ff1493, 3px 3px 0 rgba(107,0,58,0.8);
+  animation: titlePulse 2s ease-in-out infinite;
 }
 @keyframes titlePulse {
-  0%, 100% { opacity: 0.8; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.05); }
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.04); }
 }
 .rift-date-sub {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: bold;
-  color: #ffd0e8;
-  text-shadow: 0 0 10px #ff1493;
+  color: #ffe0f0;
+  text-shadow: 0 0 8px #ff1493, 0 1px 2px #6b003a;
   margin-top: 6px;
   letter-spacing: 1px;
 }
 .rift-date-count {
-  font-size: 13px;
-  color: #ffb6d9;
+  font-size: 12px;
+  color: #ffc0e0;
   margin-top: 6px;
   letter-spacing: 1px;
+  text-shadow: 0 0 6px #ff1493;
 }
 
-/* ====== АНИМАЦИЯ ОТКРЫТИЯ ====== */
+/* анимация открытия */
 #riftOverlay.opening {
-  animation: riftOpenAnim 1.4s ease forwards;
+  animation: riftOpenAnim 1.5s ease forwards;
 }
 @keyframes riftOpenAnim {
   0% { opacity: 1; transform: scale(1); }
-  40% { opacity: 1; transform: scale(1.06); }
-  100% { opacity: 0; transform: scale(1.4); }
+  40% { opacity: 1; transform: scale(1.05); }
+  100% { opacity: 0; transform: scale(1.35); }
 }
 
-/* осколки при открытии */
 .shard {
   position: absolute;
-  width: 14px;
-  height: 14px;
-  background: linear-gradient(135deg, #ff1493, #fff);
+  width: 10px;
+  height: 10px;
+  background: linear-gradient(135deg, #ff69b4, #fff);
   clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
   opacity: 0;
   z-index: 4;
+  border-radius: 2px;
 }
 #riftOverlay.opening .shard {
-  animation: shardFly 1.3s ease-out forwards;
+  animation: shardFly 1.4s ease-out forwards;
 }
 @keyframes shardFly {
   0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
-  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(540deg) scale(0.2); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(540deg) scale(0.1); }
 }
 
 @media (max-width: 990px) {
@@ -378,18 +397,16 @@ body {
   .header-title { font-size: 26px; }
   .ym-iframe { height: 160px; }
   .magazine-row { flex-direction: column; }
-  .rift-date-title { font-size: 30px; letter-spacing: 4px; }
+  .rift-date-title { font-size: 28px; letter-spacing: 4px; }
 }
 </style>
 </head>
 <body>
 
-<!-- ОВЕРЛЕЙ РАЗЛОМА (трещины поверх сайта) -->
+<!-- ОВЕРЛЕЙ РАЗЛОМА -->
 <div id="riftOverlay">
   <svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice">
-    <!-- центральное ядро -->
-    <circle class="rift-core" cx="500" cy="500" r="12" />
-    <!-- трещины от центра (будут масштабироваться через JS) -->
+    <circle class="rift-core" cx="500" cy="500" r="10" />
     <g id="crackGroup" stroke-width="3">
       <line class="crack" x1="500" y1="500" x2="500" y2="120" />
       <line class="crack" x1="500" y1="500" x2="820" y2="300" />
@@ -399,7 +416,6 @@ body {
       <line class="crack" x1="500" y1="500" x2="120" y2="660" />
       <line class="crack" x1="500" y1="500" x2="150" y2="320" />
       <line class="crack" x1="500" y1="500" x2="280" y2="150" />
-      <!-- мелкие ответвления -->
       <line class="crack" x1="500" y1="300" x2="620" y2="220" />
       <line class="crack" x1="700" y1="420" x2="780" y2="480" />
       <line class="crack" x1="650" y1="700" x2="720" y2="820" />
@@ -415,7 +431,6 @@ body {
     <div class="rift-date-count" id="riftCountdown">До открытия осталось: ...</div>
   </div>
 
-  <!-- осколки (создаются JS) -->
   <div id="shardsContainer"></div>
 </div>
 
@@ -580,22 +595,11 @@ body {
 </div>
 
 <script>
-// ====== ПЛЕЙЛИСТ ======
-const playlist = [
-  { title: "Гламур", artist: "Дашуля", albumId: "43710571", trackId: "155199527" },
-  { title: "Шпилька-каблучок", artist: "Лолита", albumId: "2352978", trackId: "55774739" },
-  { title: "купи мне дилдо", artist: "кьюаркод", albumId: "42527778", trackId: "152395491" },
-  { title: "Зайчик шнуфель - тусовка зайцев", artist: "avoidaleaks", albumId: "40815867", trackId: "148551016" },
-  { title: "Непохожие", artist: "Quest Pistols Show", albumId: "3414129", trackId: "28535749" },
-  { title: "Невеста", artist: "Глюк'oZa", albumId: "42530434", trackId: "739031" },
-  { title: "Хэллоу Китти", artist: "Мэйби Бэйби", albumId: "24290180", trackId: "42237527" },
-  { title: "Снег идет", artist: "Глюк'oZa", albumId: "42530434", trackId: "38434783" },
-  { title: "Мой мармеладный (Speed Up)", artist: "Катя Лель", albumId: "25733457", trackId: "113510379" },
-  { title: "HAHA", artist: "Charlotte Adigéry", albumId: "21395249", trackId: "95306898" }
-];
+// ====== ПУСТОЙ ПЛЕЙЛИСТ (ты сам добавишь треки позже) ======
+const playlist = [];
 
 const RIFT_OPEN_DATE = new Date('2026-12-30T00:00:00');
-const START_DATE = new Date('2026-12-01T00:00:00'); // от этой даты считаем "прогресс" трещин
+const START_DATE = new Date('2026-12-01T00:00:00');
 
 const riftOverlay = document.getElementById('riftOverlay');
 const riftCountdown = document.getElementById('riftCountdown');
@@ -615,6 +619,19 @@ const volumeValue = document.getElementById('volumeValue');
 function renderTrackList(closed) {
   trackListEl.innerHTML = '';
   trackListEl.classList.toggle('closed', closed);
+
+  if (playlist.length === 0) {
+    const li = document.createElement('li');
+    li.style.justifyContent = 'center';
+    li.style.color = '#b0b0b0';
+    li.style.background = '#f7f7f7';
+    li.style.borderColor = '#e0e0e0';
+    li.style.pointerEvents = 'none';
+    li.textContent = closed ? '? ? ? ? ?' : 'Плейлист пуст';
+    trackListEl.appendChild(li);
+    return;
+  }
+
   playlist.forEach((track, idx) => {
     const li = document.createElement('li');
     if (closed) {
@@ -629,6 +646,7 @@ function renderTrackList(closed) {
 }
 
 function loadTrack(index) {
+  if (playlist.length === 0) return;
   if (index < 0) index = 0;
   if (index >= playlist.length) index = playlist.length - 1;
   currentIndex = index;
@@ -657,7 +675,7 @@ btnNext.addEventListener('click', () => {
   if (currentIndex < playlist.length - 1) loadTrack(currentIndex + 1);
 });
 
-// ====== ГРОМКОСТЬ (попытка) ======
+// ====== ГРОМКОСТЬ ======
 let audioCtx = null;
 let gainNode = null;
 function initAudio() {
@@ -678,93 +696,91 @@ volumeSlider.addEventListener('input', () => {
 });
 iframe.addEventListener('click', initAudio);
 
-// ====== МУЗЫКА РАЗЛОМА (автозапуск) ======
+// ====== АТМОСФЕРНАЯ МУЗЫКА РАЗЛОМА (эмбиент) ======
 let riftAudioCtx = null;
 let riftPlaying = false;
-let riftInterval = null;
+let riftNodes = [];
 
 function playRiftSound() {
   if (riftPlaying) return;
   if (!riftAudioCtx) {
     riftAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
   }
-  if (riftAudioCtx.state === 'suspended') {
-    riftAudioCtx.resume();
-  }
+  if (riftAudioCtx.state === 'suspended') riftAudioCtx.resume();
+
   const now = riftAudioCtx.currentTime;
 
+  // 1. Тёплый низкий дрон
   const droneOsc = riftAudioCtx.createOscillator();
   droneOsc.type = 'sine';
-  droneOsc.frequency.setValueAtTime(45, now);
-  droneOsc.frequency.linearRampToValueAtTime(38, now + 6);
+  droneOsc.frequency.setValueAtTime(55, now);
+  droneOsc.frequency.linearRampToValueAtTime(48, now + 8);
   const droneGain = riftAudioCtx.createGain();
-  droneGain.gain.setValueAtTime(0.16, now);
-  droneGain.gain.linearRampToValueAtTime(0.09, now + 6);
+  droneGain.gain.setValueAtTime(0.0, now);
+  droneGain.gain.linearRampToValueAtTime(0.14, now + 3);
+  droneGain.gain.linearRampToValueAtTime(0.08, now + 10);
   droneOsc.connect(droneGain);
   droneGain.connect(riftAudioCtx.destination);
   droneOsc.start(now);
-  droneOsc.stop(now + 12);
+  droneOsc.stop(now + 14);
+  riftNodes.push(droneOsc);
 
-  const squeakOsc = riftAudioCtx.createOscillator();
-  squeakOsc.type = 'sawtooth';
-  squeakOsc.frequency.setValueAtTime(1400, now);
-  squeakOsc.frequency.linearRampToValueAtTime(1800, now + 2);
-  squeakOsc.frequency.linearRampToValueAtTime(900, now + 4);
-  const squeakGain = riftAudioCtx.createGain();
-  squeakGain.gain.setValueAtTime(0.0, now);
-  squeakGain.gain.linearRampToValueAtTime(0.05, now + 1);
-  squeakGain.gain.linearRampToValueAtTime(0.0, now + 4);
-  squeakOsc.connect(squeakGain);
-  squeakGain.connect(riftAudioCtx.destination);
-  squeakOsc.start(now);
-  squeakOsc.stop(now + 4);
-
-  const noiseBuffer = riftAudioCtx.createBuffer(1, riftAudioCtx.sampleRate * 6, riftAudioCtx.sampleRate);
+  // 2. Мягкий фильтрованный шум (воздух)
+  const noiseBuffer = riftAudioCtx.createBuffer(1, riftAudioCtx.sampleRate * 10, riftAudioCtx.sampleRate);
   const data = noiseBuffer.getChannelData(0);
-  for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * 0.13;
+  for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * 0.08;
   const noiseSrc = riftAudioCtx.createBufferSource();
   noiseSrc.buffer = noiseBuffer;
   const noiseFilter = riftAudioCtx.createBiquadFilter();
-  noiseFilter.type = 'bandpass';
-  noiseFilter.frequency.setValueAtTime(1200, now);
-  noiseFilter.Q.setValueAtTime(3, now);
+  noiseFilter.type = 'lowpass';
+  noiseFilter.frequency.setValueAtTime(500, now);
+  noiseFilter.Q.setValueAtTime(1, now);
   const noiseGain = riftAudioCtx.createGain();
   noiseGain.gain.setValueAtTime(0.0, now);
-  noiseGain.gain.linearRampToValueAtTime(0.07, now + 1);
-  noiseGain.gain.linearRampToValueAtTime(0.0, now + 6);
+  noiseGain.gain.linearRampToValueAtTime(0.05, now + 2);
+  noiseGain.gain.linearRampToValueAtTime(0.0, now + 10);
   noiseSrc.connect(noiseFilter);
   noiseFilter.connect(noiseGain);
   noiseGain.connect(riftAudioCtx.destination);
   noiseSrc.start(now);
-  noiseSrc.stop(now + 6);
+  noiseSrc.stop(now + 10);
+  riftNodes.push(noiseSrc);
 
-  riftInterval = setInterval(() => {
+  // 3. Мягкие колокольчики (редкие)
+  const notes = [523.25, 659.25, 783.99, 987.77, 1174.66];
+  let noteIdx = 0;
+  function playBell() {
     if (!riftPlaying) return;
-    const clickOsc = riftAudioCtx.createOscillator();
-    clickOsc.type = 'square';
-    clickOsc.frequency.setValueAtTime(220, riftAudioCtx.currentTime);
-    const clickGain = riftAudioCtx.createGain();
-    clickGain.gain.setValueAtTime(0.04, riftAudioCtx.currentTime);
-    clickGain.gain.exponentialRampToValueAtTime(0.001, riftAudioCtx.currentTime + 0.08);
-    clickOsc.connect(clickGain);
-    clickGain.connect(riftAudioCtx.destination);
-    clickOsc.start();
-    clickOsc.stop(riftAudioCtx.currentTime + 0.1);
-  }, 700);
+    const t = riftAudioCtx.currentTime;
+    const osc = riftAudioCtx.createOscillator();
+    osc.type = 'sine';
+    const freq = notes[noteIdx % notes.length];
+    noteIdx++;
+    osc.frequency.setValueAtTime(freq, t);
+    const g = riftAudioCtx.createGain();
+    g.gain.setValueAtTime(0.0, t);
+    g.gain.linearRampToValueAtTime(0.05, t + 0.15);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 2.5);
+    osc.connect(g);
+    g.connect(riftAudioCtx.destination);
+    osc.start(t);
+    osc.stop(t + 2.6);
+    setTimeout(playBell, 2800 + Math.random() * 2000);
+  }
+  setTimeout(playBell, 1000);
 
   riftPlaying = true;
 }
 
-// пытаемся запустить сразу
+// запуск сразу
 playRiftSound();
-// если браузер заблокировал — запускаем при первом клике/касании
 ['click', 'touchstart', 'keydown'].forEach(evt => {
   window.addEventListener(evt, () => {
     if (!riftPlaying) playRiftSound();
   }, { once: true });
 });
 
-// ====== ЛОГИКА ТРЕЩИН ======
+// ====== ТРЕЩИНЫ ======
 function updateRift() {
   const now = new Date();
   if (now >= RIFT_OPEN_DATE) {
@@ -773,18 +789,15 @@ function updateRift() {
   }
   const total = RIFT_OPEN_DATE - START_DATE;
   const left = RIFT_OPEN_DATE - now;
-  // прогресс от 0 (далеко) до 1 (почти открылось)
   let progress = 1 - (left / total);
   progress = Math.max(0.15, Math.min(0.95, progress));
 
-  // масштабируем трещины от центра
   const scale = 0.4 + progress * 0.9;
   if (crackGroup) {
     crackGroup.setAttribute('transform', `translate(500 500) scale(${scale}) translate(-500 -500)`);
     crackGroup.setAttribute('stroke-width', 1.5 + progress * 4);
   }
 
-  // обратный отсчёт
   if (riftCountdown) {
     const days = Math.floor(left / (1000 * 60 * 60 * 24));
     const hours = Math.floor((left / (1000 * 60 * 60)) % 24);
@@ -795,56 +808,48 @@ function updateRift() {
   requestAnimationFrame(updateRift);
 }
 
-// ====== КРАСИВАЯ АНИМАЦИЯ ОТКРЫТИЯ ======
+// ====== ОТКРЫТИЕ ======
 let riftOpened = false;
 function openRift() {
   if (riftOpened) return;
   riftOpened = true;
 
-  // останавливаем звук трещины
   riftPlaying = false;
-  if (riftInterval) clearInterval(riftInterval);
+  riftNodes.forEach(n => { try { n.stop(); } catch (e) {} });
 
-  // создаём осколки
   shardsContainer.innerHTML = '';
-  for (let i = 0; i < 40; i++) {
+  for (let i = 0; i < 50; i++) {
     const shard = document.createElement('div');
     shard.className = 'shard';
     shard.style.left = '50%';
     shard.style.top = '50%';
     const angle = Math.random() * Math.PI * 2;
-    const dist = 150 + Math.random() * 500;
+    const dist = 120 + Math.random() * 500;
     shard.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
     shard.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
-    shard.style.animationDelay = `${Math.random() * 0.25}s`;
+    shard.style.animationDelay = `${Math.random() * 0.3}s`;
     shardsContainer.appendChild(shard);
   }
 
   riftOverlay.classList.add('opening');
 
-  // открываем плейлист
   renderTrackList(false);
   loadTrack(0);
   updateButtons();
 
-  // убираем оверлей полностью через 1.4с
   setTimeout(() => {
     riftOverlay.classList.add('hidden');
-    setTimeout(() => {
-      riftOverlay.style.display = 'none';
-    }, 1200);
-  }, 1400);
+    setTimeout(() => { riftOverlay.style.display = 'none'; }, 1300);
+  }, 1500);
 }
 
 // ====== СТАРТ ======
 if (new Date() >= RIFT_OPEN_DATE) {
-  // дата уже наступила — открываем сразу
   renderTrackList(false);
   loadTrack(0);
   updateButtons();
   riftOverlay.style.display = 'none';
 } else {
-  // разлом закрыт
   renderTrackList(true);
   updateRift();
 }
