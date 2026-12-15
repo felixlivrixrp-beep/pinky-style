@@ -276,7 +276,6 @@ body {
   height: 100%;
 }
 
-/* мягкое свечение в центре */
 .rift-glow {
   fill: url(#riftGlowGradient);
   opacity: 0.75;
@@ -287,7 +286,6 @@ body {
   50% { opacity: 0.9; }
 }
 
-/* трещины с градиентом */
 .crack {
   stroke: url(#crackGradient);
   stroke-linecap: round;
@@ -308,18 +306,6 @@ body {
   filter: drop-shadow(0 0 2px #ff69b4);
 }
 
-.rift-center-star {
-  fill: #fff;
-  opacity: 0.95;
-  filter: drop-shadow(0 0 8px #ff69b4) drop-shadow(0 0 20px #ff1493);
-  animation: starPulse 2s ease-in-out infinite;
-}
-@keyframes starPulse {
-  0%, 100% { opacity: 0.7; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.15); }
-}
-
-/* текст */
 .rift-date-box {
   position: absolute;
   left: 50%;
@@ -359,7 +345,6 @@ body {
   text-shadow: 0 0 8px #ff1493;
 }
 
-/* анимация открытия */
 #riftOverlay.opening {
   animation: riftOpenAnim 1.6s ease forwards;
 }
@@ -369,7 +354,6 @@ body {
   100% { opacity: 0; transform: scale(1.4); }
 }
 
-/* частицы */
 .particle {
   position: absolute;
   width: 8px;
@@ -387,6 +371,26 @@ body {
   0% { opacity: 1; transform: translate(0, 0) scale(1); }
   100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.2); }
 }
+
+/* индикатор звука */
+.sound-indicator {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  z-index: 10000;
+  background: rgba(20, 0, 12, 0.75);
+  color: #ffb6d9;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+  border: 1px solid rgba(255, 105, 180, 0.5);
+  box-shadow: 0 0 18px rgba(255, 20, 147, 0.5);
+  cursor: pointer;
+  user-select: none;
+  display: none;
+}
+.sound-indicator.show { display: block; }
 
 @media (max-width: 990px) {
   .site-wrapper { width: 100%; }
@@ -420,12 +424,9 @@ body {
       </linearGradient>
     </defs>
 
-    <!-- мягкое свечение -->
     <circle class="rift-glow" cx="500" cy="500" r="420" />
 
-    <!-- группа трещин (масштабируется JS) -->
     <g id="crackGroup" stroke-width="3">
-      <!-- основные лучи -->
       <path class="crack" d="M500 500 L500 100" />
       <path class="crack" d="M500 500 L830 280" />
       <path class="crack" d="M500 500 L890 600" />
@@ -435,7 +436,6 @@ body {
       <path class="crack" d="M500 500 L140 300" />
       <path class="crack" d="M500 500 L270 140" />
 
-      <!-- тонкие ответвления -->
       <path class="crack-thin" d="M500 300 L610 210" stroke-width="1.5" />
       <path class="crack-thin" d="M700 400 L790 460" stroke-width="1.5" />
       <path class="crack-thin" d="M660 700 L730 830" stroke-width="1.5" />
@@ -445,9 +445,6 @@ body {
       <path class="crack-thin" d="M500 500 L420 380" stroke-width="1.2" />
       <path class="crack-thin" d="M500 500 L580 620" stroke-width="1.2" />
     </g>
-
-    <!-- звезда в центре -->
-    <circle class="rift-center-star" cx="500" cy="500" r="7" />
   </svg>
 
   <div class="rift-date-box">
@@ -458,6 +455,9 @@ body {
 
   <div id="particlesContainer"></div>
 </div>
+
+<!-- индикатор звука (если браузер заблокировал автозапуск) -->
+<div class="sound-indicator" id="soundIndicator">♪ нажми, чтобы включить звук</div>
 
 <div class="site-wrapper">
 
@@ -609,7 +609,7 @@ body {
 </div>
 
 <script>
-// ====== ПУСТОЙ ПЛЕЙЛИСТ (твои песни убраны, добавляй сам) ======
+// ====== ПУСТОЙ ПЛЕЙЛИСТ (твои песни убраны) ======
 const playlist = [];
 
 const RIFT_OPEN_DATE = new Date('2026-12-30T00:00:00');
@@ -619,6 +619,7 @@ const riftOverlay = document.getElementById('riftOverlay');
 const riftCountdown = document.getElementById('riftCountdown');
 const crackGroup = document.getElementById('crackGroup');
 const particlesContainer = document.getElementById('particlesContainer');
+const soundIndicator = document.getElementById('soundIndicator');
 
 let currentIndex = 0;
 const nowPlayingText = document.getElementById('nowPlayingText');
@@ -628,7 +629,6 @@ const btnNext = document.getElementById('btnNext');
 const volumeSlider = document.getElementById('volumeSlider');
 const volumeValue = document.getElementById('volumeValue');
 
-// ====== РЕНДЕР ТРЕКОВ ======
 function renderTrackList(closed) {
   trackListEl.innerHTML = '';
   trackListEl.classList.toggle('closed', closed);
@@ -687,16 +687,8 @@ btnNext.addEventListener('click', () => {
   if (currentIndex < playlist.length - 1) loadTrack(currentIndex + 1);
 });
 
-// ====== ГРОМКОСТЬ ======
-volumeSlider.addEventListener('input', () => {
-  const val = volumeSlider.value;
-  volumeValue.textContent = val + '%';
-  if (riftAudio) riftAudio.volume = val / 100;
-});
-
-// ====== МУЗЫКА РАЗЛОМА (внешний аудиофайл с сайта) ======
-// Ссылка на атмосферный трек. Замени на свою, если надо.
-const RIFT_AUDIO_URL = 'https://cdn.pixabay.com/download/audio/2022/10/25/audio_946bc7a8f8.mp3?filename=dark-ambient-113835.mp3';
+// ====== МУЗЫКА РАЗЛОМА (надёжный файл с CDN) ======
+const RIFT_AUDIO_URL = 'https://cdn.pixabay.com/download/audio/2022/03/15/audio_2c9a7a1a7b.mp3?filename=dark-ambient-110301.mp3';
 let riftAudio = null;
 let riftPlaying = false;
 
@@ -706,20 +698,47 @@ function playRiftSound() {
     riftAudio = new Audio(RIFT_AUDIO_URL);
     riftAudio.loop = true;
     riftAudio.volume = volumeSlider.value / 100;
+    riftAudio.addEventListener('error', () => {
+      console.warn('Не удалось загрузить аудио разлома');
+      soundIndicator.textContent = '♪ нажми, чтобы включить звук (ошибка загрузки)';
+      soundIndicator.classList.add('show');
+    });
   }
-  riftAudio.play().then(() => {
+  const p = riftAudio.play();
+  if (p && p.then) {
+    p.then(() => {
+      riftPlaying = true;
+      soundIndicator.classList.remove('show');
+    }).catch(() => {
+      // автозапуск заблокирован
+      soundIndicator.classList.add('show');
+    });
+  } else {
     riftPlaying = true;
-  }).catch(() => {
-    // браузер заблокировал автозапуск — ждём клика
-  });
+    soundIndicator.classList.remove('show');
+  }
 }
 
-// запуск сразу
+// пытаемся включить сразу
 playRiftSound();
+
+// если заблокировано — по первому клику
 ['click', 'touchstart', 'keydown'].forEach(evt => {
   window.addEventListener(evt, () => {
     if (!riftPlaying) playRiftSound();
   }, { once: true });
+});
+
+// клик по индикатору звука
+soundIndicator.addEventListener('click', () => {
+  if (!riftPlaying) playRiftSound();
+});
+
+// громкость
+volumeSlider.addEventListener('input', () => {
+  const val = volumeSlider.value;
+  volumeValue.textContent = val + '%';
+  if (riftAudio) riftAudio.volume = val / 100;
 });
 
 // ====== ТРЕЩИНЫ ======
@@ -758,6 +777,7 @@ function openRift() {
 
   riftPlaying = false;
   if (riftAudio) { riftAudio.pause(); }
+  soundIndicator.classList.remove('show');
 
   particlesContainer.innerHTML = '';
   for (let i = 0; i < 60; i++) {
