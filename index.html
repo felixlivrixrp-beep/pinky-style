@@ -29,7 +29,6 @@ body {
   backdrop-filter: blur(2px);
 }
 
-/* ВЕРХНЯЯ ПАНЕЛЬ */
 .top-bar {
   background: linear-gradient(135deg, #ff9cc9 0%, #e6619e 60%, #c93b81 100%);
   border-bottom: 1px solid rgba(255,255,255,0.6);
@@ -49,7 +48,6 @@ body {
 }
 .top-bar .links a:hover { opacity: 1; text-decoration: underline; }
 
-/* ШАПКА */
 .header-banner {
   height: 160px;
   background: url('https://i.pinimg.com/originals/26/7b/52/267b52a619f67a72af9d2f5b94cc7ad9.jpg') center/cover no-repeat;
@@ -82,7 +80,6 @@ body {
   backdrop-filter: blur(2px);
 }
 
-/* НАВИГАЦИЯ */
 .nav-menu {
   background: linear-gradient(180deg, #f38bbd, #de4d8f);
   border-top: 1px solid rgba(255,255,255,0.5);
@@ -104,7 +101,6 @@ body {
   transform: translateY(-1px);
 }
 
-/* КОНТЕНТ */
 .content-area {
   display: flex; gap: 14px; padding: 16px; background: transparent;
 }
@@ -140,7 +136,6 @@ body {
 .sidebar-list a { color: #b02a6a; text-decoration: none; font-weight: bold; }
 .sidebar-list a:hover { text-decoration: underline; color: #d6006e; }
 
-/* ПЛЕЕР */
 .player-section {
   background: linear-gradient(135deg, rgba(255,240,248,0.95), rgba(255,225,240,0.95));
   border: 2px solid #f08ebd;
@@ -155,18 +150,6 @@ body {
   text-shadow: 1px 1px 0 #fff, 0 0 10px #ffb6d9;
   margin-bottom: 12px;
   letter-spacing: 1px;
-}
-
-.ym-iframe {
-  width: 100%;
-  max-width: 614px;
-  height: 180px;
-  border: 3px solid #fff;
-  border-radius: 12px;
-  box-shadow: 0 0 0 2px #e163a1, 0 8px 20px rgba(180,30,100,0.3);
-  background: #fff;
-  display: block;
-  margin: 0 auto;
 }
 
 .player-controls {
@@ -217,7 +200,6 @@ body {
   box-shadow: 0 2px 4px rgba(120,0,60,0.3);
 }
 
-/* СПИСОК ТРЕКОВ */
 .tracklist { list-style: none; margin-top: 6px; text-align: left; }
 .tracklist li {
   background: #fff;
@@ -240,7 +222,6 @@ body {
 .tracklist .track-num { font-weight: bold; color: #c93b81; margin-right: 8px; }
 .tracklist .track-artist { font-size: 10px; color: #9e4c77; }
 
-/* СЕРЫЙ ВИД ЗАКРЫТЫХ ТРЕКОВ */
 .tracklist.closed li {
   color: #9a9a9a;
   background: #f1f1f1;
@@ -273,19 +254,19 @@ body {
 .footer a { color: #fff; text-decoration: none; margin: 0 8px; font-weight: bold; }
 .footer a:hover { text-decoration: underline; }
 
-/* ====== ОВЕРЛЕЙ РАЗЛОМА ====== */
+/* ====== КРАСИВЫЙ ОВЕРЛЕЙ РАЗЛОМА ====== */
 #riftOverlay {
   position: fixed;
   inset: 0;
   z-index: 9999;
   pointer-events: none;
   overflow: hidden;
-  background: rgba(25, 0, 14, 0.35);
-  transition: opacity 1.3s ease, transform 1.3s ease;
+  background: radial-gradient(circle at 50% 50%, rgba(60, 0, 30, 0.25), rgba(10, 0, 6, 0.55));
+  transition: opacity 1.4s ease, transform 1.4s ease;
 }
 #riftOverlay.hidden {
   opacity: 0;
-  transform: scale(1.12);
+  transform: scale(1.15);
 }
 
 #riftOverlay svg {
@@ -295,27 +276,47 @@ body {
   height: 100%;
 }
 
-/* трещины */
+/* мягкое свечение в центре */
+.rift-glow {
+  fill: url(#riftGlowGradient);
+  opacity: 0.75;
+  animation: glowPulse 3s ease-in-out infinite;
+}
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 0.9; }
+}
+
+/* трещины с градиентом */
 .crack {
-  stroke: #ff3da0;
+  stroke: url(#crackGradient);
   stroke-linecap: round;
   fill: none;
-  filter: drop-shadow(0 0 4px #ff1493) drop-shadow(0 0 12px #ff0066);
-  animation: crackPulse 2.2s ease-in-out infinite;
+  filter: drop-shadow(0 0 3px #ffb6d9) drop-shadow(0 0 10px #ff1493);
+  animation: crackGlow 2.6s ease-in-out infinite;
 }
-@keyframes crackPulse {
-  0%, 100% { opacity: 0.7; }
+@keyframes crackGlow {
+  0%, 100% { opacity: 0.75; }
   50% { opacity: 1; }
 }
 
-.rift-core {
-  fill: #ff69b4;
-  opacity: 0.85;
-  animation: corePulse 1.8s ease-in-out infinite;
+.crack-thin {
+  stroke: url(#crackGradient);
+  stroke-linecap: round;
+  fill: none;
+  opacity: 0.7;
+  filter: drop-shadow(0 0 2px #ff69b4);
 }
-@keyframes corePulse {
-  0%, 100% { opacity: 0.5; r: 8; }
-  50% { opacity: 0.95; r: 14; }
+
+.rift-center-star {
+  fill: #fff;
+  opacity: 0.95;
+  filter: drop-shadow(0 0 8px #ff69b4) drop-shadow(0 0 20px #ff1493);
+  animation: starPulse 2s ease-in-out infinite;
+}
+@keyframes starPulse {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.15); }
 }
 
 /* текст */
@@ -330,13 +331,13 @@ body {
 }
 .rift-date-title {
   font-family: 'Comic Sans MS', 'Impact', cursive;
-  font-size: 44px;
+  font-size: 46px;
   font-weight: 900;
-  letter-spacing: 8px;
+  letter-spacing: 10px;
   text-transform: uppercase;
   color: #fff;
-  text-shadow: 0 0 10px #ff69b4, 0 0 30px #ff1493, 3px 3px 0 rgba(107,0,58,0.8);
-  animation: titlePulse 2s ease-in-out infinite;
+  text-shadow: 0 0 12px #ff69b4, 0 0 34px #ff1493, 3px 3px 0 rgba(107,0,58,0.8);
+  animation: titlePulse 2.2s ease-in-out infinite;
 }
 @keyframes titlePulse {
   0%, 100% { opacity: 0.85; transform: scale(1); }
@@ -346,44 +347,45 @@ body {
   font-size: 15px;
   font-weight: bold;
   color: #ffe0f0;
-  text-shadow: 0 0 8px #ff1493, 0 1px 2px #6b003a;
-  margin-top: 6px;
+  text-shadow: 0 0 10px #ff1493, 0 1px 2px #6b003a;
+  margin-top: 8px;
   letter-spacing: 1px;
 }
 .rift-date-count {
   font-size: 12px;
   color: #ffc0e0;
-  margin-top: 6px;
+  margin-top: 8px;
   letter-spacing: 1px;
-  text-shadow: 0 0 6px #ff1493;
+  text-shadow: 0 0 8px #ff1493;
 }
 
 /* анимация открытия */
 #riftOverlay.opening {
-  animation: riftOpenAnim 1.5s ease forwards;
+  animation: riftOpenAnim 1.6s ease forwards;
 }
 @keyframes riftOpenAnim {
   0% { opacity: 1; transform: scale(1); }
-  40% { opacity: 1; transform: scale(1.05); }
-  100% { opacity: 0; transform: scale(1.35); }
+  40% { opacity: 1; transform: scale(1.04); }
+  100% { opacity: 0; transform: scale(1.4); }
 }
 
-.shard {
+/* частицы */
+.particle {
   position: absolute;
-  width: 10px;
-  height: 10px;
-  background: linear-gradient(135deg, #ff69b4, #fff);
-  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff, #ff69b4 60%, transparent 100%);
   opacity: 0;
   z-index: 4;
-  border-radius: 2px;
+  box-shadow: 0 0 8px #ff69b4;
 }
-#riftOverlay.opening .shard {
-  animation: shardFly 1.4s ease-out forwards;
+#riftOverlay.opening .particle {
+  animation: particleFly 1.5s ease-out forwards;
 }
-@keyframes shardFly {
-  0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
-  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(540deg) scale(0.1); }
+@keyframes particleFly {
+  0% { opacity: 1; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.2); }
 }
 
 @media (max-width: 990px) {
@@ -395,34 +397,57 @@ body {
 }
 @media (max-width: 600px) {
   .header-title { font-size: 26px; }
-  .ym-iframe { height: 160px; }
   .magazine-row { flex-direction: column; }
-  .rift-date-title { font-size: 28px; letter-spacing: 4px; }
+  .rift-date-title { font-size: 30px; letter-spacing: 4px; }
 }
 </style>
 </head>
 <body>
 
-<!-- ОВЕРЛЕЙ РАЗЛОМА -->
+<!-- КРАСИВЫЙ ОВЕРЛЕЙ РАЗЛОМА -->
 <div id="riftOverlay">
   <svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice">
-    <circle class="rift-core" cx="500" cy="500" r="10" />
+    <defs>
+      <radialGradient id="riftGlowGradient" cx="50%" cy="50%" r="45%">
+        <stop offset="0%" stop-color="#ff69b4" stop-opacity="0.55"/>
+        <stop offset="45%" stop-color="#ff1493" stop-opacity="0.18"/>
+        <stop offset="100%" stop-color="#ff1493" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="crackGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fff"/>
+        <stop offset="40%" stop-color="#ffb6d9"/>
+        <stop offset="100%" stop-color="#ff1493"/>
+      </linearGradient>
+    </defs>
+
+    <!-- мягкое свечение -->
+    <circle class="rift-glow" cx="500" cy="500" r="420" />
+
+    <!-- группа трещин (масштабируется JS) -->
     <g id="crackGroup" stroke-width="3">
-      <line class="crack" x1="500" y1="500" x2="500" y2="120" />
-      <line class="crack" x1="500" y1="500" x2="820" y2="300" />
-      <line class="crack" x1="500" y1="500" x2="880" y2="620" />
-      <line class="crack" x1="500" y1="500" x2="650" y2="900" />
-      <line class="crack" x1="500" y1="500" x2="300" y2="880" />
-      <line class="crack" x1="500" y1="500" x2="120" y2="660" />
-      <line class="crack" x1="500" y1="500" x2="150" y2="320" />
-      <line class="crack" x1="500" y1="500" x2="280" y2="150" />
-      <line class="crack" x1="500" y1="300" x2="620" y2="220" />
-      <line class="crack" x1="700" y1="420" x2="780" y2="480" />
-      <line class="crack" x1="650" y1="700" x2="720" y2="820" />
-      <line class="crack" x1="360" y1="720" x2="280" y2="800" />
-      <line class="crack" x1="240" y1="500" x2="140" y2="540" />
-      <line class="crack" x1="320" y1="260" x2="220" y2="200" />
+      <!-- основные лучи -->
+      <path class="crack" d="M500 500 L500 100" />
+      <path class="crack" d="M500 500 L830 280" />
+      <path class="crack" d="M500 500 L890 600" />
+      <path class="crack" d="M500 500 L660 920" />
+      <path class="crack" d="M500 500 L310 900" />
+      <path class="crack" d="M500 500 L110 640" />
+      <path class="crack" d="M500 500 L140 300" />
+      <path class="crack" d="M500 500 L270 140" />
+
+      <!-- тонкие ответвления -->
+      <path class="crack-thin" d="M500 300 L610 210" stroke-width="1.5" />
+      <path class="crack-thin" d="M700 400 L790 460" stroke-width="1.5" />
+      <path class="crack-thin" d="M660 700 L730 830" stroke-width="1.5" />
+      <path class="crack-thin" d="M360 720 L270 810" stroke-width="1.5" />
+      <path class="crack-thin" d="M250 500 L140 540" stroke-width="1.5" />
+      <path class="crack-thin" d="M330 260 L220 190" stroke-width="1.5" />
+      <path class="crack-thin" d="M500 500 L420 380" stroke-width="1.2" />
+      <path class="crack-thin" d="M500 500 L580 620" stroke-width="1.2" />
     </g>
+
+    <!-- звезда в центре -->
+    <circle class="rift-center-star" cx="500" cy="500" r="7" />
   </svg>
 
   <div class="rift-date-box">
@@ -431,7 +456,7 @@ body {
     <div class="rift-date-count" id="riftCountdown">До открытия осталось: ...</div>
   </div>
 
-  <div id="shardsContainer"></div>
+  <div id="particlesContainer"></div>
 </div>
 
 <div class="site-wrapper">
@@ -497,26 +522,15 @@ body {
 
       <div class="player-section">
         <h2>Плейлист Феликса</h2>
-
-        <iframe
-          class="ym-iframe"
-          id="ymIframe"
-          frameborder="0"
-          allow="clipboard-write"
-          src="https://music.yandex.ru/iframe/album/43710571/track/155199527?theme=white">
-        </iframe>
-
         <div class="player-controls">
           <button class="ctrl-btn" id="btnPrev">Назад</button>
           <button class="ctrl-btn" id="btnNext">Вперёд</button>
         </div>
-
         <div class="volume-wrap">
           <label for="volumeSlider">Громкость сайта:</label>
           <input type="range" id="volumeSlider" min="0" max="100" value="100">
           <span id="volumeValue">100%</span>
         </div>
-
         <div class="now-playing">
           <span class="badge">Сейчас играет</span>
           <span id="nowPlayingText">? ? ?</span>
@@ -595,7 +609,7 @@ body {
 </div>
 
 <script>
-// ====== ПУСТОЙ ПЛЕЙЛИСТ (ты сам добавишь треки позже) ======
+// ====== ПУСТОЙ ПЛЕЙЛИСТ (твои песни убраны, добавляй сам) ======
 const playlist = [];
 
 const RIFT_OPEN_DATE = new Date('2026-12-30T00:00:00');
@@ -604,10 +618,9 @@ const START_DATE = new Date('2026-12-01T00:00:00');
 const riftOverlay = document.getElementById('riftOverlay');
 const riftCountdown = document.getElementById('riftCountdown');
 const crackGroup = document.getElementById('crackGroup');
-const shardsContainer = document.getElementById('shardsContainer');
+const particlesContainer = document.getElementById('particlesContainer');
 
 let currentIndex = 0;
-const iframe = document.getElementById('ymIframe');
 const nowPlayingText = document.getElementById('nowPlayingText');
 const trackListEl = document.getElementById('trackList');
 const btnPrev = document.getElementById('btnPrev');
@@ -651,7 +664,6 @@ function loadTrack(index) {
   if (index >= playlist.length) index = playlist.length - 1;
   currentIndex = index;
   const track = playlist[currentIndex];
-  iframe.src = `https://music.yandex.ru/iframe/album/${track.albumId}/track/${track.trackId}?theme=white`;
   nowPlayingText.textContent = `${track.title} — ${track.artist}`;
   updateTrackListHighlight();
   updateButtons();
@@ -676,100 +688,30 @@ btnNext.addEventListener('click', () => {
 });
 
 // ====== ГРОМКОСТЬ ======
-let audioCtx = null;
-let gainNode = null;
-function initAudio() {
-  if (audioCtx) return;
-  try {
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    gainNode = audioCtx.createGain();
-    gainNode.gain.value = volumeSlider.value / 100;
-    gainNode.connect(audioCtx.destination);
-  } catch (e) {}
-}
 volumeSlider.addEventListener('input', () => {
   const val = volumeSlider.value;
   volumeValue.textContent = val + '%';
-  initAudio();
-  if (gainNode) gainNode.gain.value = val / 100;
-  iframe.contentWindow.postMessage({ type: 'volume', value: val / 100 }, '*');
+  if (riftAudio) riftAudio.volume = val / 100;
 });
-iframe.addEventListener('click', initAudio);
 
-// ====== АТМОСФЕРНАЯ МУЗЫКА РАЗЛОМА (эмбиент) ======
-let riftAudioCtx = null;
+// ====== МУЗЫКА РАЗЛОМА (внешний аудиофайл с сайта) ======
+// Ссылка на атмосферный трек. Замени на свою, если надо.
+const RIFT_AUDIO_URL = 'https://cdn.pixabay.com/download/audio/2022/10/25/audio_946bc7a8f8.mp3?filename=dark-ambient-113835.mp3';
+let riftAudio = null;
 let riftPlaying = false;
-let riftNodes = [];
 
 function playRiftSound() {
   if (riftPlaying) return;
-  if (!riftAudioCtx) {
-    riftAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (!riftAudio) {
+    riftAudio = new Audio(RIFT_AUDIO_URL);
+    riftAudio.loop = true;
+    riftAudio.volume = volumeSlider.value / 100;
   }
-  if (riftAudioCtx.state === 'suspended') riftAudioCtx.resume();
-
-  const now = riftAudioCtx.currentTime;
-
-  // 1. Тёплый низкий дрон
-  const droneOsc = riftAudioCtx.createOscillator();
-  droneOsc.type = 'sine';
-  droneOsc.frequency.setValueAtTime(55, now);
-  droneOsc.frequency.linearRampToValueAtTime(48, now + 8);
-  const droneGain = riftAudioCtx.createGain();
-  droneGain.gain.setValueAtTime(0.0, now);
-  droneGain.gain.linearRampToValueAtTime(0.14, now + 3);
-  droneGain.gain.linearRampToValueAtTime(0.08, now + 10);
-  droneOsc.connect(droneGain);
-  droneGain.connect(riftAudioCtx.destination);
-  droneOsc.start(now);
-  droneOsc.stop(now + 14);
-  riftNodes.push(droneOsc);
-
-  // 2. Мягкий фильтрованный шум (воздух)
-  const noiseBuffer = riftAudioCtx.createBuffer(1, riftAudioCtx.sampleRate * 10, riftAudioCtx.sampleRate);
-  const data = noiseBuffer.getChannelData(0);
-  for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * 0.08;
-  const noiseSrc = riftAudioCtx.createBufferSource();
-  noiseSrc.buffer = noiseBuffer;
-  const noiseFilter = riftAudioCtx.createBiquadFilter();
-  noiseFilter.type = 'lowpass';
-  noiseFilter.frequency.setValueAtTime(500, now);
-  noiseFilter.Q.setValueAtTime(1, now);
-  const noiseGain = riftAudioCtx.createGain();
-  noiseGain.gain.setValueAtTime(0.0, now);
-  noiseGain.gain.linearRampToValueAtTime(0.05, now + 2);
-  noiseGain.gain.linearRampToValueAtTime(0.0, now + 10);
-  noiseSrc.connect(noiseFilter);
-  noiseFilter.connect(noiseGain);
-  noiseGain.connect(riftAudioCtx.destination);
-  noiseSrc.start(now);
-  noiseSrc.stop(now + 10);
-  riftNodes.push(noiseSrc);
-
-  // 3. Мягкие колокольчики (редкие)
-  const notes = [523.25, 659.25, 783.99, 987.77, 1174.66];
-  let noteIdx = 0;
-  function playBell() {
-    if (!riftPlaying) return;
-    const t = riftAudioCtx.currentTime;
-    const osc = riftAudioCtx.createOscillator();
-    osc.type = 'sine';
-    const freq = notes[noteIdx % notes.length];
-    noteIdx++;
-    osc.frequency.setValueAtTime(freq, t);
-    const g = riftAudioCtx.createGain();
-    g.gain.setValueAtTime(0.0, t);
-    g.gain.linearRampToValueAtTime(0.05, t + 0.15);
-    g.gain.exponentialRampToValueAtTime(0.001, t + 2.5);
-    osc.connect(g);
-    g.connect(riftAudioCtx.destination);
-    osc.start(t);
-    osc.stop(t + 2.6);
-    setTimeout(playBell, 2800 + Math.random() * 2000);
-  }
-  setTimeout(playBell, 1000);
-
-  riftPlaying = true;
+  riftAudio.play().then(() => {
+    riftPlaying = true;
+  }).catch(() => {
+    // браузер заблокировал автозапуск — ждём клика
+  });
 }
 
 // запуск сразу
@@ -795,7 +737,7 @@ function updateRift() {
   const scale = 0.4 + progress * 0.9;
   if (crackGroup) {
     crackGroup.setAttribute('transform', `translate(500 500) scale(${scale}) translate(-500 -500)`);
-    crackGroup.setAttribute('stroke-width', 1.5 + progress * 4);
+    crackGroup.setAttribute('stroke-width', 1.5 + progress * 3.5);
   }
 
   if (riftCountdown) {
@@ -815,20 +757,20 @@ function openRift() {
   riftOpened = true;
 
   riftPlaying = false;
-  riftNodes.forEach(n => { try { n.stop(); } catch (e) {} });
+  if (riftAudio) { riftAudio.pause(); }
 
-  shardsContainer.innerHTML = '';
-  for (let i = 0; i < 50; i++) {
-    const shard = document.createElement('div');
-    shard.className = 'shard';
-    shard.style.left = '50%';
-    shard.style.top = '50%';
+  particlesContainer.innerHTML = '';
+  for (let i = 0; i < 60; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = '50%';
+    p.style.top = '50%';
     const angle = Math.random() * Math.PI * 2;
-    const dist = 120 + Math.random() * 500;
-    shard.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
-    shard.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
-    shard.style.animationDelay = `${Math.random() * 0.3}s`;
-    shardsContainer.appendChild(shard);
+    const dist = 120 + Math.random() * 520;
+    p.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+    p.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
+    p.style.animationDelay = `${Math.random() * 0.35}s`;
+    particlesContainer.appendChild(p);
   }
 
   riftOverlay.classList.add('opening');
@@ -839,8 +781,8 @@ function openRift() {
 
   setTimeout(() => {
     riftOverlay.classList.add('hidden');
-    setTimeout(() => { riftOverlay.style.display = 'none'; }, 1300);
-  }, 1500);
+    setTimeout(() => { riftOverlay.style.display = 'none'; }, 1400);
+  }, 1600);
 }
 
 // ====== СТАРТ ======
